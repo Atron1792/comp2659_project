@@ -22,7 +22,12 @@ extern const UINT32 dinoBitmap2[DINO_HEIGHT];
 extern const UINT32 dinoBitmapDeath[DINO_HEIGHT];
 
 /* Cactus sprite, containing CACTUS_HEIGHT 32-bit rows. */
-extern const UINT32 cactusBitmap[CACTUS_HEIGHT];
+extern const UINT32 cactusBitmap0[CACTUS_HEIGHT];
+extern const UINT32 cactusBitmap1[CACTUS_HEIGHT];
+extern const UINT32 cactusBitmap2[CACTUS_HEIGHT];
+
+/* Cursor bitmap, containing CACTUS_HEIGHT 32-bit rows. */
+extern const UINT32 cursorBitmap[CACTUS_HEIGHT];
 
 /* Splash screen bitmap, containing 400 rows of 640 pixels (80 32-bit words) each. */
 extern const UINT8 splashBitmap[];
