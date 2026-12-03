@@ -15,6 +15,11 @@ static UINT32 *frontBuffer;
 static UINT32 *backBuffer;
 static UINT8 backStorage[FRAMEBUFFER_SIZE + FRAMEBUFFER_ALIGNMENT - 1];
 
+/* Initial mouse position */
+volatile UINT16 mouseX = 320;
+volatile UINT16 mouseY = 200;
+
+
 UINT32 getTime() {
 	UINT32 old_ssp, time;
 	old_ssp = Super(0);
@@ -57,8 +62,8 @@ void restoreScreen() {
 void processInput(GameMdl *model) {
 	char key = '\0';
 
-	if (has_input()) {
-		key = get_input();
+	if (hasInput()) {
+		key = getInput();
 	}
 
 	if (key == ' ') {
@@ -98,11 +103,11 @@ int gameSplashScreen(GameMdl* model) {
 	presentFrame(model);
 
 	while (1) {
-		if (!has_input()) {
+		if (!hasInput()) {
 			continue;
 		}
 
-		key = get_input();
+		key = getInput();
 		if (key == '\t')
 		{
 			selectedOption = (selectedOption + 1) % MENU_OPTION_COUNT;
@@ -154,8 +159,7 @@ void gameLoop(GameMdl* model) {
 	gameInit(model);
 	while (!model -> gameStatus) {
 		processInput(model);
-		if (!model -> gameStatus) 
-		{
+		if (!model -> gameStatus) {
 			updateGame(model);
 		}
 	}
@@ -163,8 +167,8 @@ void gameLoop(GameMdl* model) {
 	clearScreen(backBuffer); /* maybe replace with render func */
 	renderEndScreen(model);
 	presentFrame(model);
-	while (!has_input()) {}
-	get_input();
+	while (!hasInput()) {}
+	getInput();
 }
 
 /*----- Function: main -----

@@ -23,6 +23,9 @@ Declares game initialization, timing, screen setup, and main-loop routines.
 #include "music.h"
 #include "input.h"
 
+extern UINT16 mouseX;
+extern UINT16 mouseY;
+
 
 /* Game and framebuffer constants */
 #define ESC_KEY '\x1b'

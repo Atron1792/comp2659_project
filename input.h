@@ -8,7 +8,32 @@ Declares the keyboard polling interface used by the game.
 #ifndef INPUT_H
 #define INPUT_H
 
-/*----- Function: has_input -----
+#include "types.h"
+
+typedef UINT8 SCANCODE;
+
+#define DISABLE_KBD 0x16
+#define ENABLE_KBD 0x96
+
+#define RDR_FULL ((UINT8)0x01)
+
+#define ESC_MAKE ((SCANCODE)0x01)
+#define LSHIFT_MAKE ((SCANCODE)0x2A)
+#define RSHIFT_MAKE ((SCANCODE)0x36)
+
+#define ESC_BREAK ((SCANCODE)0x81)
+#define LSHIFT_BREAK ((SCANCODE)0xAA)
+#define RSHIFT_BREAK ((SCANCODE)0xB6)
+
+/* Mouse constants */
+#define MIN_MSE_PKT 0xF8
+#define MAX_MSE_PKT 0xFB
+
+#define LF 10
+#define CR 13
+
+
+/*----- Function: hasInput -----
 
  PURPOSE: Checks whether a keyboard character is available without blocking.
 
@@ -16,9 +41,9 @@ Declares the keyboard polling interface used by the game.
 
  OUTPUT: int - Nonzero when input is available; zero otherwise.
 */
-int has_input();
+int hasInput();
 
-/*----- Function: get_input -----
+/*----- Function: getInput -----
 
  PURPOSE: Reads one pending keyboard character without echoing it.
 
@@ -28,6 +53,67 @@ int has_input();
 
  ASSUMPTIONS: The caller has already confirmed input is available.
 */
-char get_input();
+char getInput();
+
+
+/*----- Function: readScancode -----
+
+ PURPOSE: 
+
+ INPUT: None
+
+ OUTPUT: 
+
+ ASSUMPTIONS: Assumes already in supervisor mode
+*/
+SCANCODE readScancode();
+
+/*----- Function: isShift -----
+
+ PURPOSE: 
+
+ INPUT: 
+
+ OUTPUT: 
+
+ ASSUMPTIONS: 
+*/
+int isShift(SCANCODE code);
+
+/*----- Function: isMouse -----
+
+ PURPOSE: 
+
+ INPUT: 
+
+ OUTPUT: 
+
+ ASSUMPTIONS: 
+*/
+int isMouse(SCANCODE code);
+
+/*----- Function: isLetter -----
+
+ PURPOSE: 
+
+ INPUT: 
+
+ OUTPUT: 
+
+ ASSUMPTIONS: 
+*/
+int isLetter(SCANCODE code);
+
+/*----- Function: handleMouse -----
+
+ PURPOSE: 
+
+ INPUT: 
+
+ OUTPUT: 
+
+ ASSUMPTIONS: 
+*/
+void handleMouse(SCANCODE header);
 
 #endif
