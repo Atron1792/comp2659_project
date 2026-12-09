@@ -9,6 +9,9 @@ Encapsulates TOS keyboard polling and keyboard-character retrieval.
 
 #include "input.h"
 
+#define KYBD_CH_LVL	6
+#define KYBD_VECT	70
+
 volatile UINT8 * const IKBD_control = 0xFFFC00;
 volatile const UINT8 * const IKBD_status = 0xFFFC00;
 volatile const SCANCODE * const IKBD_RDR = 0xFFFC02;
@@ -19,23 +22,30 @@ int hasInput() {
 }
 
 char getInput() {
-	SCANCODE code, ascii;
-	long old_ssp = Super(0);
-	char *scancode2Ascii = (char*)((Keytbl(-1, -1, -1)) -> unshift);
-	*IKBD_control = DISABLE_KBD;
-	
-	code = readScancode();
-	Super(old_ssp);
-
-	if (isMouse(code)) {
-		handleMouse(code);
-	} else if (isLetter(code) && !(code & 0x80)) {
-		ascii = *(scancode2Ascii + code);
-	}
-	old_ssp = Super(0);
-	code = readScancode();
-	Super(old_ssp);
 	return (char)Cnecin();
+}
+
+
+void IKBD_isr(void);
+
+Vector initKybd() {
+	Vector sysKybdVec;
+	
+	maskLevelToggle(KYBD_CH_LVL);
+	sysKybdVec = installVector(KYBD_VECT, IKBD_isr);
+	maskLevelToggle(KYBD_CHANNEL_LEV);
+
+	return sysKybdVec;
+}
+
+void restoreKybd(Vector sysKybdVec) {
+	/*
+	Functions needed:
+	 - keyPressed
+	*/
+	maskLevelToggle(KYBD_CH_LVL);
+	installVector(KYBD_VECT, sysKybdVec);
+	maskLevelToggle(KYBD_CH_LVL);
 }
 
 

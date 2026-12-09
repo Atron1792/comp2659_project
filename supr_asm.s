@@ -27,7 +27,7 @@ _Su:
 
 ; UINT8 isSu(void);
 ;
-; Brief: Checks if code is in Super mode or not.
+; Purpose: Checks if code is in Super mode or not.
 ;
 ; Register Table:
 ; ---------------

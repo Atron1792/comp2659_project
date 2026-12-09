@@ -1,4 +1,5 @@
 	xdef	_setIpl
+	xdef	_maskLevelToggle
 
 	xref	_isSu
 	xref	_Su
@@ -8,7 +9,7 @@
 ;
 ; PURPOSE: Sets the CPU's interrupt mask to a specified level
 ;
-; Note: It is a wrapper for modifyIpl.
+; NOTE: It is a wrapper for modifyIpl.
 ;
 ; Register Table
 ; --------------
@@ -51,9 +52,9 @@ S_IPL_RET:
 
 
 
-; Brief: Set the CPU's interrupt mask to the given value.
+; PURPOSE: Set the CPU's interrupt mask to the given value.
 ;
-; Note: Requires Super privileges.
+; NOTE: Requires Super privileges.
 ;
 ; Register Table
 ; --------------
@@ -80,9 +81,9 @@ modifyIpl:
 				; ... from stack!
 
 
-; void maskLevelToggle(UINT8 channel)
+; void maskLevelToggle(UINT8 channel);
 ;
-; Brief: Toggles masking for a specific device with the given priority level in
+; PURPOSE: Toggles masking for a specific device with the given priority level in
 ; the MC68901.
 ;
 ; Register Table
