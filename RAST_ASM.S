@@ -221,7 +221,10 @@ cR_L6:
 	move.b  d0,-6(a6)
 	move.l  8(a6),d0                          ; base
 	move.w  d4,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	ext.l   d7
@@ -286,7 +289,11 @@ _plotPixel:
 	move.w  10(a7),d1                          ; col
 	cmp.w   #SCREEN_WIDTH,d1
 	bcc     pP_EXIT_L
-	mulu    #BYTES_PER_SCANLINE,d0
+	move.w  d0,d2                             ; copy row
+	lsl.w   #4,d0                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d0                             ; equals *80
+	ext.l   d0
 	move.l  4(a7),a0                           ; base
 	move.w  d1,d2
 	lsr.w   #BYTE_SHIFT,d2
@@ -361,7 +368,10 @@ pHL_L4:
 	move.b  d0,d7
 	move.l  8(a6),d0                          ; base
 	move.w  a5,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	ext.l   d5
@@ -441,7 +451,10 @@ pVL_L4:
 	move.b  d0,-5(a6)
 	move.l  8(a6),d0                          ; base
 	move.w  d3,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	move.w  d5,d1
@@ -519,7 +532,11 @@ pL_L5:
 	cmp.w   #SCREEN_WIDTH,d3
 	bge     pL_L6
 	move.w  d6,d0
-	muls    #BYTES_PER_SCANLINE,d0
+	move.w  d0,d2                             ; copy row
+	lsl.w   #4,d0                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d0                             ; equals *80
+	ext.l   d0
 	move.w  d3,d1
 	asr.w   #BYTE_SHIFT,d1
 	add.w   d1,d0
@@ -636,7 +653,10 @@ pR_L6:
 	move.b  d0,-6(a6)
 	move.l  8(a6),d0                          ; base
 	move.w  d4,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	ext.l   d7
@@ -721,7 +741,11 @@ pSq_L2:
 	asl.w   d1,d0
 	move.b  d0,-5(a6)
 	move.w  d4,d0
-	muls    #BYTES_PER_SCANLINE,d0
+	move.w  d0,d2                             ; copy row
+	lsl.w   #4,d0                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d0                             ; equals *80
+	ext.l   d0
 	move.w  d3,d1
 	asr.w   #BYTE_SHIFT,d1
 	add.w   d1,d0
@@ -859,7 +883,11 @@ pT_L13:
 	asl.w   d1,d0
 	move.b  d0,-5(a6)
 	move.w  d7,d0
-	muls    #BYTES_PER_SCANLINE,d0
+	move.w  d0,d2                             ; copy row
+	lsl.w   #4,d0                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d0                             ; equals *80
+	ext.l   d0
 	move.w  d6,d1
 	asr.w   #BYTE_SHIFT,d1
 	add.w   d1,d0
@@ -933,7 +961,10 @@ p8B_L3:
 p8B_L4:
 	move.l  8(a6),d0                          ; base
 	move.w  d3,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	move.w  d5,d1
@@ -947,7 +978,7 @@ p8B_L4:
 ; Plot one 8-bit bitmap row and any visible spill into the next byte.
 p8B_L5:
 	moveq   #0,d2
-	move.b  (a5)+,d2                         ; bitmap[r]
+	move.b  (a5)+,d2                          ; bitmap[r]
 	move.w  d2,d0
 	asr.w   d6,d0
 	or.b    d0,(a4)                           ; set framebuffer bits
@@ -1027,7 +1058,10 @@ p16B_L3:
 
 p16B_L4:
 	move.w  d3,d0
-	muls    #WORDS_PER_SCANLINE,d0
+	move.w  d0,d2                             ; copy row
+	lsl.w   #3,d0                             ; row * 2^3(8)
+	lsl.w   #5,d2                             ; row * 2^5(32)
+	add.w   d2,d0                             ; equals *40
 	ext.l   d0
 	add.l   d0,d0
 	add.l   8(a6),d0                          ; base
@@ -1042,7 +1076,7 @@ p16B_L4:
 
 ; Plot one 16-bit bitmap row and any visible spill into the next word.
 p16B_L5:
-	move.w  (a4)+,d2                         ; bitmap[r]
+	move.w  (a4)+,d2                          ; bitmap[r]
 	move.w  d2,d0
 	lsr.w   d7,d0
 	or.w    d0,(a3)                           ; set framebuffer bits
@@ -1119,7 +1153,10 @@ p32B_L3:
 
 p32B_L4:
 	move.w  d3,d0
-	muls    #LONGS_PER_SCANLINE,d0
+	move.w  d0,d2                             ; copy row
+	lsl.w   #2,d0                             ; row * 2^2(4)
+	lsl.w   #4,d2                             ; row * 2^4(16)
+	add.w   d2,d0                             ; equals *20
 	ext.l   d0
 	asl.l   #2,d0
 	add.l   8(a6),d0                          ; base
@@ -1134,7 +1171,7 @@ p32B_L4:
 
 ; Plot one 32-bit bitmap row and any visible spill into the next longword.
 p32B_L5:
-	move.l  (a4)+,d2                         ; bitmap[r]
+	move.l  (a4)+,d2                          ; bitmap[r]
 	move.l  d2,d0
 	lsr.l   d7,d0
 	or.l    d0,(a3)                           ; set framebuffer bits
@@ -1226,7 +1263,10 @@ pC_L5:
 	bgt     pC_L7
 	move.l  8(a6),d0                          ; base
 	move.w  d6,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	move.w  d3,d1
@@ -1273,7 +1313,10 @@ pC_L8:
 	beq     pC_L9
 	move.l  8(a6),d0                          ; base
 	move.w  d6,d1
-	muls    #BYTES_PER_SCANLINE,d1
+	move.w  d1,d2                             ; copy row
+	lsl.w   #4,d1                             ; row * 2^4(16)
+	lsl.w   #6,d2                             ; row * 2^6(64)
+	add.w   d2,d1                             ; equals *80
 	ext.l   d1
 	add.l   d1,d0
 	move.w  d4,d1
@@ -1337,7 +1380,7 @@ pStr_L3:
 	blt     pStr_L4
 	cmp.b   #ASCII_LAST,d0
 	bgt     pStr_L4
-	ext.w   d0                               ; ch
+	ext.w   d0                                 ; ch
 	move.w  d0,-(a7)
 	move.w  d3,-(a7)
 	move.w  12(a6),-(a7)                       ; row
@@ -1351,7 +1394,7 @@ pStr_L4:
 
 ; Read the next character and stop at the null terminator.
 pStr_L5:
-	move.b  (a3),d0                          ; ch
+	move.b  (a3),d0                            ; ch
 	bne     pStr_L1
 	movem.l -14(a6),d3/d4/a3                   ; restore d3/d4/a3
 	unlk    a6

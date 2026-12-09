@@ -1,5 +1,5 @@
-	xdef	_Sup
-	xdef	_inSup
+	xdef	_Su
+	xdef	_isSu
 
 ; UINT32 Su(UINT32 ssp);
 ;
