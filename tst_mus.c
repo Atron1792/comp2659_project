@@ -13,10 +13,10 @@ Demonstrates usage of the music playback module.
 #include "TYPES.H"
 
 static const MusicNote backgroundBeat[MUSIC_NOTE_COUNT] = {
-    {268, 9}, {358, 3}, {268, 6}, {358, 6},
-    {179, 3}, {536, 9}, {358, 6}, {451, 6},
-    {358, 6}, {402, 6}, {451, 6}, {268, 6},
-    {179, 3}, {358, 9}, {402, 6}, {451, 6}
+	{268, 9}, {358, 3}, {268, 6}, {358, 6},
+	{179, 3}, {536, 9}, {358, 6}, {451, 6},
+	{358, 6}, {402, 6}, {451, 6}, {268, 6},
+	{179, 3}, {358, 9}, {402, 6}, {451, 6}
 };
 
 volatile UINT32 *timer = (UINT32 *)0x462;
@@ -128,5 +128,5 @@ int main()
 	tstUpdateMusic();
 	tstStopMusic();
 	printf("MUSIC TESTS COMPLETE.\n");
-    return 0;
+	return 0;
 }

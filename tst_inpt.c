@@ -23,20 +23,20 @@ Tests nonblocking keyboard detection and character retrieval.
 */
 int main()
 {
-    char key;
+	char key;
 
-    printf("Input test: press keys to display their values.\n");
-    printf("Press Escape to exit.\n");
+	printf("Input test: press keys to display their values.\n");
+	printf("Press Escape to exit.\n");
 
-    while (1) {
-        if (has_input()) {
-            key = get_input();
-            printf("Character: '%c', value: %u\n", key, (unsigned int)key);
+	while (1) {
+		if (has_input()) {
+			key = get_input();
+			printf("Character: '%c', value: %u\n", key, (unsigned int)key);
 
-            if ((unsigned char)key == ESC_KEY) {
-                break;
-            }
-        }
-    }
-    return 0;
+			if ((unsigned char)key == ESC_KEY) {
+				break;
+			}
+		}
+	}
+	return 0;
 }

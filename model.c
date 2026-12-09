@@ -8,61 +8,61 @@ Initializes and updates the dinosaur, cactus, and overall game model state.
 #include "model.h"
 
 void initGameMdl(GameMdl* mdl) {
-    mdl -> score = 0;
+	mdl -> score = 0;
 	mdl -> gameStatus = 0;
 
-    if (mdl->dino) {
-        initDino(mdl -> dino, DINO_X_POS, DINO_Y_POS);
-    }
-    if (mdl->cactus) {
-        initCactus(mdl -> cactus, SCRN_W - CACTUS_WIDTH, FLOOR_Y - CACTUS_HEIGHT, DX_CACTUS);
-    }
+	if (mdl->dino) {
+		initDino(mdl -> dino, DINO_X_POS, DINO_Y_POS);
+	}
+	if (mdl->cactus) {
+		initCactus(mdl -> cactus, SCRN_W - CACTUS_WIDTH, FLOOR_Y - CACTUS_HEIGHT, DX_CACTUS);
+	}
 
-    mdl -> base = get_video_base();
+	mdl -> base = get_video_base();
 }
 
 /*
 DINO FUNCTIONS
 */
 void initDino(Dino* dino, int x, int y) {
-    dino -> xVel = 0;
-    dino -> yVel = 0;
-    dino -> x = x;
-    dino -> y = y;
-    dino -> isDead = 0;
+	dino -> xVel = 0;
+	dino -> yVel = 0;
+	dino -> x = x;
+	dino -> y = y;
+	dino -> isDead = 0;
 }
 
 void moveDino(Dino* dino) {
-    if (dino->y >= DINO_Y_POS && dino->yVel >= 0) {
-        dino->yVel = 0;
-        dino->y = DINO_Y_POS;
-        return;
-    }
+	if (dino->y >= DINO_Y_POS && dino->yVel >= 0) {
+		dino->yVel = 0;
+		dino->y = DINO_Y_POS;
+		return;
+	}
 
-    dino->y += dino->yVel;
-    dino->yVel -= GRAVITY;
+	dino->y += dino->yVel;
+	dino->yVel -= GRAVITY;
 
-    if (dino->y >= DINO_Y_POS) {
-        dino->y = DINO_Y_POS;
-        dino->yVel = 0;
-    }
+	if (dino->y >= DINO_Y_POS) {
+		dino->y = DINO_Y_POS;
+		dino->yVel = 0;
+	}
 }
 
 /*
 CACTUS FUNCTIONS
 */
 void initCactus(Cactus* cactus, int x, int y, int dx) {
-    cactus -> x = x;
-    cactus -> y = y;
-    cactus -> dx = dx;
-    cactus -> dy = 0;
+	cactus -> x = x;
+	cactus -> y = y;
+	cactus -> dx = dx;
+	cactus -> dy = 0;
 }
 
 void moveCactus(Cactus* cactus) {
-    cactus -> x += cactus -> dx;
+	cactus -> x += cactus -> dx;
 
-    if (cactus -> x + CACTUS_WIDTH <= 0) {
-        cactus -> x += CACTUS_SEPARATION;
-        cactus -> y = FLOOR_Y - CACTUS_HEIGHT;
-    }
+	if (cactus -> x + CACTUS_WIDTH <= 0) {
+		cactus -> x += CACTUS_SEPARATION;
+		cactus -> y = FLOOR_Y - CACTUS_HEIGHT;
+	}
 }

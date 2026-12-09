@@ -23,16 +23,16 @@ Exercises complete scene rendering using initialized game-model objects.
 */
 int main()
 {
-    GameMdl mdl;
-    Dino dino;
-    Cactus cactus;
-    UINT32 *base;
+	GameMdl mdl;
+	Dino dino;
+	Cactus cactus;
+	UINT32 *base;
 
-    base = get_video_base()
-    mdl.dino = &dino;
-    mdl.cactus = &cactus;
+	base = get_video_base()
+	mdl.dino = &dino;
+	mdl.cactus = &cactus;
 
-    initGameMdl(&mdl);
-    renderGame(&mdl);
-    return 0;
+	initGameMdl(&mdl);
+	renderGame(&mdl);
+	return 0;
 }

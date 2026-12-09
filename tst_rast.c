@@ -25,10 +25,10 @@ Manually exercises framebuffer primitives, bitmap plotting, and font output.
 */
 static void tstClearRegion(UINT32 *base)
 {
-    plotRectangle(base, 0, 0, 100, 100);
-    Cconin();
-    clearRegion(base, 0, 0, 10, 10);
-    Cconin();
+	plotRectangle(base, 0, 0, 100, 100);
+	Cconin();
+	clearRegion(base, 0, 0, 10, 10);
+	Cconin();
 }
 
 /*----- Function: tstClearScreen -----
@@ -43,8 +43,8 @@ static void tstClearRegion(UINT32 *base)
 */
 static void tstClearScreen(UINT32 *base)
 {
-    clearScreen(base);
-    Cconin();
+	clearScreen(base);
+	Cconin();
 }
 
 /*----- Function: tstPlotPixel -----
@@ -59,17 +59,17 @@ static void tstClearScreen(UINT32 *base)
 */
 static void tstPlotPixel(UINT8 *base)
 {
-    plotPixel(base, 0, 0);
-    Cconin();
+	plotPixel(base, 0, 0);
+	Cconin();
 
-    plotPixel(base, 0, SCREEN_WIDTH - 1);
-    Cconin();
+	plotPixel(base, 0, SCREEN_WIDTH - 1);
+	Cconin();
 
-    plotPixel(base, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1);
-    Cconin();
+	plotPixel(base, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1);
+	Cconin();
 
-    plotPixel(base, SCREEN_HEIGHT - 1, 0);
-    Cconin();
+	plotPixel(base, SCREEN_HEIGHT - 1, 0);
+	Cconin();
 }
 
 /*----- Function: tstPlotHorizontalLine -----
@@ -84,17 +84,17 @@ static void tstPlotPixel(UINT8 *base)
 */
 static void tstPlotHorizontalLine(UINT32 *base)
 {
-    plotHorizontalLine(base, 0, 0, 80);
-    Cconin();
+	plotHorizontalLine(base, 0, 0, 80);
+	Cconin();
 
-    plotHorizontalLine(base, 0, SCREEN_WIDTH - 80, 80);
-    Cconin();
+	plotHorizontalLine(base, 0, SCREEN_WIDTH - 80, 80);
+	Cconin();
 
-    plotHorizontalLine(base, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 80, 80);
-    Cconin();
+	plotHorizontalLine(base, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 80, 80);
+	Cconin();
 
-    plotHorizontalLine(base, SCREEN_HEIGHT - 1, 0, 80);
-    Cconin();
+	plotHorizontalLine(base, SCREEN_HEIGHT - 1, 0, 80);
+	Cconin();
 }
 
 /*----- Function: tstPlotVerticalLine -----
@@ -109,17 +109,17 @@ static void tstPlotHorizontalLine(UINT32 *base)
 */
 static void tstPlotVerticalLine(UINT32 *base)
 {
-    plotVerticalLine(base, 0, 0, 80);
-    Cconin();
+	plotVerticalLine(base, 0, 0, 80);
+	Cconin();
 
-    plotVerticalLine(base, 0, SCREEN_WIDTH - 1, 80);
-    Cconin();
+	plotVerticalLine(base, 0, SCREEN_WIDTH - 1, 80);
+	Cconin();
 
-    plotVerticalLine(base, SCREEN_HEIGHT - 80, SCREEN_WIDTH - 1, 80);
-    Cconin();
+	plotVerticalLine(base, SCREEN_HEIGHT - 80, SCREEN_WIDTH - 1, 80);
+	Cconin();
 
-    plotVerticalLine(base, SCREEN_HEIGHT - 80, 0, 80);
-    Cconin();
+	plotVerticalLine(base, SCREEN_HEIGHT - 80, 0, 80);
+	Cconin();
 }
 
 /*----- Function: tstPlotLine -----
@@ -134,17 +134,17 @@ static void tstPlotVerticalLine(UINT32 *base)
 */
 static void tstPlotLine(UINT32 *base)
 {
-    plotLine(base, 0, 0, 80, 80);
-    Cconin();
+	plotLine(base, 0, 0, 80, 80);
+	Cconin();
 
-    plotLine(base, 0, SCREEN_WIDTH - 1, 80, SCREEN_WIDTH - 81);
-    Cconin();
+	plotLine(base, 0, SCREEN_WIDTH - 1, 80, SCREEN_WIDTH - 81);
+	Cconin();
 
-    plotLine(base, SCREEN_HEIGHT - 81, SCREEN_WIDTH - 81, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1);
-    Cconin();
+	plotLine(base, SCREEN_HEIGHT - 81, SCREEN_WIDTH - 81, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1);
+	Cconin();
 
-    plotLine(base, SCREEN_HEIGHT - 81, 0, SCREEN_HEIGHT - 1, 80);
-    Cconin();
+	plotLine(base, SCREEN_HEIGHT - 81, 0, SCREEN_HEIGHT - 1, 80);
+	Cconin();
 }
 
 /*----- Function: tstPlotRectangle -----
@@ -159,17 +159,17 @@ static void tstPlotLine(UINT32 *base)
 */
 static void tstPlotRectangle(UINT32 *base)
 {
-    plotRectangle(base, 0, 0, 40, 80);
-    Cconin();
+	plotRectangle(base, 0, 0, 40, 80);
+	Cconin();
 
-    plotRectangle(base, 0, SCREEN_WIDTH - 80, 40, 80);
-    Cconin();
+	plotRectangle(base, 0, SCREEN_WIDTH - 80, 40, 80);
+	Cconin();
 
-    plotRectangle(base, SCREEN_HEIGHT - 40, SCREEN_WIDTH - 80, 40, 80);
-    Cconin();
+	plotRectangle(base, SCREEN_HEIGHT - 40, SCREEN_WIDTH - 80, 40, 80);
+	Cconin();
 
-    plotRectangle(base, SCREEN_HEIGHT - 40, 0, 40, 80);
-    Cconin();
+	plotRectangle(base, SCREEN_HEIGHT - 40, 0, 40, 80);
+	Cconin();
 }
 
 /*----- Function: tstPlotSquare -----
@@ -184,17 +184,17 @@ static void tstPlotRectangle(UINT32 *base)
 */
 static void tstPlotSquare(UINT32 *base)
 {
-    plotSquare(base, 0, 0, 40);
-    Cconin();
+	plotSquare(base, 0, 0, 40);
+	Cconin();
 
-    plotSquare(base, 0, SCREEN_WIDTH - 40, 40);
-    Cconin();
+	plotSquare(base, 0, SCREEN_WIDTH - 40, 40);
+	Cconin();
 
-    plotSquare(base, SCREEN_HEIGHT - 40, SCREEN_WIDTH - 40, 40);
-    Cconin();
+	plotSquare(base, SCREEN_HEIGHT - 40, SCREEN_WIDTH - 40, 40);
+	Cconin();
 
-    plotSquare(base, SCREEN_HEIGHT - 40, 0, 40);
-    Cconin();
+	plotSquare(base, SCREEN_HEIGHT - 40, 0, 40);
+	Cconin();
 }
 
 /*----- Function: tstPlotTriangle -----
@@ -209,17 +209,17 @@ static void tstPlotSquare(UINT32 *base)
 */
 static void tstPlotTriangle(UINT32 *base)
 {
-    plotTriangle(base, 0, 0, 40, 40, 0);
-    Cconin();
+	plotTriangle(base, 0, 0, 40, 40, 0);
+	Cconin();
 
-    plotTriangle(base, 0, SCREEN_WIDTH - 1, 40, 40, 1);
-    Cconin();
+	plotTriangle(base, 0, SCREEN_WIDTH - 1, 40, 40, 1);
+	Cconin();
 
-    plotTriangle(base, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1, 40, 40, 3);
-    Cconin();
+	plotTriangle(base, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1, 40, 40, 3);
+	Cconin();
 
-    plotTriangle(base, SCREEN_HEIGHT - 1, 0, 40, 40, 2);
-    Cconin();
+	plotTriangle(base, SCREEN_HEIGHT - 1, 0, 40, 40, 2);
+	Cconin();
 }
 
 /*----- Function: tstPlot8bitBitmap -----
@@ -234,21 +234,21 @@ static void tstPlotTriangle(UINT32 *base)
 */
 static void tstPlot8bitBitmap(UINT32 *base)
 {
-    static const UINT8 bitmap[] = {
-        0x00, 0x0E, 0x0E, 0x1C, 0x78, 0x38, 0x20, 0x00
-    };
+	static const UINT8 bitmap[] = {
+		0x00, 0x0E, 0x0E, 0x1C, 0x78, 0x38, 0x20, 0x00
+	};
 
-    plot8bitBitmap(base, 0, 0, bitmap, 8);
-    Cconin();
+	plot8bitBitmap(base, 0, 0, bitmap, 8);
+	Cconin();
 
-    plot8bitBitmap(base, 0, SCREEN_WIDTH - 8, bitmap, 8);
-    Cconin();
+	plot8bitBitmap(base, 0, SCREEN_WIDTH - 8, bitmap, 8);
+	Cconin();
 
-    plot8bitBitmap(base, SCREEN_HEIGHT - 8, SCREEN_WIDTH - 8, bitmap, 8);
-    Cconin();
+	plot8bitBitmap(base, SCREEN_HEIGHT - 8, SCREEN_WIDTH - 8, bitmap, 8);
+	Cconin();
 
-    plot8bitBitmap(base, SCREEN_HEIGHT - 8, 0, bitmap, 8);
-    Cconin();
+	plot8bitBitmap(base, SCREEN_HEIGHT - 8, 0, bitmap, 8);
+	Cconin();
 }
 
 /*----- Function: tstPlot16bitBitmap -----
@@ -263,24 +263,24 @@ static void tstPlot8bitBitmap(UINT32 *base)
 */
 static void tstPlot16bitBitmap(UINT32 *base)
 {
-    static const UINT16 bitmap[] = {
-        0x0000, 0x0078, 0x00FC, 0x00FC,
-        0x00FC, 0x00F8, 0x01E0, 0x27F0,
-        0x3FE0, 0x3FC0, 0x1FC0, 0x0F80,
-        0x0780, 0x0480, 0x0480, 0x0000
-    };
+	static const UINT16 bitmap[] = {
+		0x0000, 0x0078, 0x00FC, 0x00FC,
+		0x00FC, 0x00F8, 0x01E0, 0x27F0,
+		0x3FE0, 0x3FC0, 0x1FC0, 0x0F80,
+		0x0780, 0x0480, 0x0480, 0x0000
+	};
 
-    plot16bitBitmap(base, 0, 0, bitmap, 16);
-    Cconin();
+	plot16bitBitmap(base, 0, 0, bitmap, 16);
+	Cconin();
 
-    plot16bitBitmap(base, 0, SCREEN_WIDTH - 16, bitmap, 16);
-    Cconin();
+	plot16bitBitmap(base, 0, SCREEN_WIDTH - 16, bitmap, 16);
+	Cconin();
 
-    plot16bitBitmap(base, SCREEN_HEIGHT - 16, SCREEN_WIDTH - 16, bitmap, 16);
-    Cconin();
+	plot16bitBitmap(base, SCREEN_HEIGHT - 16, SCREEN_WIDTH - 16, bitmap, 16);
+	Cconin();
 
-    plot16bitBitmap(base, SCREEN_HEIGHT - 16, 0, bitmap, 16);
-    Cconin();
+	plot16bitBitmap(base, SCREEN_HEIGHT - 16, 0, bitmap, 16);
+	Cconin();
 }
 
 /*----- Function: tstPlot32bitBitmap -----
@@ -295,28 +295,28 @@ static void tstPlot16bitBitmap(UINT32 *base)
 */
 static void tstPlot32bitBitmap(UINT32 *base)
 {
-    static const UINT32 bitmap[] = {
-        0x00000000UL, 0x00000000UL, 0x00000000UL, 0x00007FE0UL,
-        0x0000FFF0UL, 0x0000CFF0UL, 0x0000FFF0UL, 0x0000FFF0UL,
-        0x0000FFF0UL, 0x0000FFF0UL, 0x0000FC00UL, 0x0000FFC0UL,
-        0x0803F800UL, 0x0807F800UL, 0x0C1FFE00UL, 0x0C3FFE00UL,
-        0x0E7FFA00UL, 0x0FFFF800UL, 0x0FFFF800UL, 0x07FFF800UL,
-        0x03FFF000UL, 0x03FFF000UL, 0x01FFC000UL, 0x00FF8000UL,
-        0x007F8000UL, 0x00398000UL, 0x00308000UL, 0x00208000UL,
-        0x0030C000UL, 0x00000000UL, 0x00000000UL, 0x00000000UL
-    };
+	static const UINT32 bitmap[] = {
+		0x00000000UL, 0x00000000UL, 0x00000000UL, 0x00007FE0UL,
+		0x0000FFF0UL, 0x0000CFF0UL, 0x0000FFF0UL, 0x0000FFF0UL,
+		0x0000FFF0UL, 0x0000FFF0UL, 0x0000FC00UL, 0x0000FFC0UL,
+		0x0803F800UL, 0x0807F800UL, 0x0C1FFE00UL, 0x0C3FFE00UL,
+		0x0E7FFA00UL, 0x0FFFF800UL, 0x0FFFF800UL, 0x07FFF800UL,
+		0x03FFF000UL, 0x03FFF000UL, 0x01FFC000UL, 0x00FF8000UL,
+		0x007F8000UL, 0x00398000UL, 0x00308000UL, 0x00208000UL,
+		0x0030C000UL, 0x00000000UL, 0x00000000UL, 0x00000000UL
+	};
 
-    plot32bitBitmap(base, 0, 0, bitmap, 32);
-    Cconin();
+	plot32bitBitmap(base, 0, 0, bitmap, 32);
+	Cconin();
 
-    plot32bitBitmap(base, 0, SCREEN_WIDTH - 32, bitmap, 32);
-    Cconin();
+	plot32bitBitmap(base, 0, SCREEN_WIDTH - 32, bitmap, 32);
+	Cconin();
 
-    plot32bitBitmap(base, SCREEN_HEIGHT - 32, SCREEN_WIDTH - 32, bitmap, 32);
-    Cconin();
+	plot32bitBitmap(base, SCREEN_HEIGHT - 32, SCREEN_WIDTH - 32, bitmap, 32);
+	Cconin();
 
-    plot32bitBitmap(base, SCREEN_HEIGHT - 32, 0, bitmap, 32);
-    Cconin();
+	plot32bitBitmap(base, SCREEN_HEIGHT - 32, 0, bitmap, 32);
+	Cconin();
 }
 
 /*----- Function: tstPlotCharacter -----
@@ -331,17 +331,17 @@ static void tstPlot32bitBitmap(UINT32 *base)
 */
 static void tstPlotCharacter(UINT32 *base)
 {
-    plotCharacter(base, 0, 0, 'A');
-    Cconin();
+	plotCharacter(base, 0, 0, 'A');
+	Cconin();
 
-    plotCharacter(base, 0, SCREEN_WIDTH - 8, 'A');
-    Cconin();
+	plotCharacter(base, 0, SCREEN_WIDTH - 8, 'A');
+	Cconin();
 
-    plotCharacter(base, SCREEN_HEIGHT - 8, SCREEN_WIDTH - 8, 'A');
-    Cconin();
+	plotCharacter(base, SCREEN_HEIGHT - 8, SCREEN_WIDTH - 8, 'A');
+	Cconin();
 
-    plotCharacter(base, SCREEN_HEIGHT - 8, 0, 'A');
-    Cconin();
+	plotCharacter(base, SCREEN_HEIGHT - 8, 0, 'A');
+	Cconin();
 }
 
 /*----- Function: tstPlotString -----
@@ -356,17 +356,17 @@ static void tstPlotCharacter(UINT32 *base)
 */
 static void tstPlotString(UINT32 *base)
 {
-    plotString(base, 0, 0, "TEST");
-    Cconin();
+	plotString(base, 0, 0, "TEST");
+	Cconin();
 
-    plotString(base, 0, SCREEN_WIDTH - 32, "TEST");
-    Cconin();
+	plotString(base, 0, SCREEN_WIDTH - 32, "TEST");
+	Cconin();
 
-    plotString(base, SCREEN_HEIGHT - 8, SCREEN_WIDTH - 32, "TEST");
-    Cconin();
+	plotString(base, SCREEN_HEIGHT - 8, SCREEN_WIDTH - 32, "TEST");
+	Cconin();
 
-    plotString(base, SCREEN_HEIGHT - 8, 0, "TEST");
-    Cconin();
+	plotString(base, SCREEN_HEIGHT - 8, 0, "TEST");
+	Cconin();
 }
 
 /*----- Function: main -----
@@ -381,36 +381,36 @@ static void tstPlotString(UINT32 *base)
 */
 int main()
 {
-    UINT32 *base;
+	UINT32 *base;
 
-    base = get_video_base()
+	base = get_video_base()
 
-    tstClearRegion(base);
-    tstClearScreen(base);
-    tstPlotPixel(base);
-    clearScreen(base);
-    tstPlotHorizontalLine(base);
-    clearScreen(base);
-    tstPlotVerticalLine(base);
-    clearScreen(base);
-    tstPlotLine(base);
-    clearScreen(base);
-    tstPlotRectangle(base);
-    clearScreen(base);
-    tstPlotSquare(base);
-    clearScreen(base);
-    tstPlotTriangle(base);
-    clearScreen(base);
-    tstPlot8bitBitmap(base);
-    clearScreen(base);
-    tstPlot16bitBitmap(base);
-    clearScreen(base);
-    tstPlot32bitBitmap(base);
-    clearScreen(base);
-    tstPlotCharacter(base);
-    clearScreen(base);
-    tstPlotString(base);
-    clearScreen(base);
+	tstClearRegion(base);
+	tstClearScreen(base);
+	tstPlotPixel(base);
+	clearScreen(base);
+	tstPlotHorizontalLine(base);
+	clearScreen(base);
+	tstPlotVerticalLine(base);
+	clearScreen(base);
+	tstPlotLine(base);
+	clearScreen(base);
+	tstPlotRectangle(base);
+	clearScreen(base);
+	tstPlotSquare(base);
+	clearScreen(base);
+	tstPlotTriangle(base);
+	clearScreen(base);
+	tstPlot8bitBitmap(base);
+	clearScreen(base);
+	tstPlot16bitBitmap(base);
+	clearScreen(base);
+	tstPlot32bitBitmap(base);
+	clearScreen(base);
+	tstPlotCharacter(base);
+	clearScreen(base);
+	tstPlotString(base);
+	clearScreen(base);
 
-    return 0;
+	return 0;
 }

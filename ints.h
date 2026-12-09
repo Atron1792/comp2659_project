@@ -35,13 +35,6 @@ char setIpl(char mask);
 
  ASSUMPTIONS: You're mom
 */
-
-/**
- * @brief Toggles masking for a specific device with the given priority level in
- * the MC68901.
- * 
- * @param channel A four bit value that specifies the device to be masked.
- */
 void maskLevelToggle(UINT8 channel);
 
 #endif

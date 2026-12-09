@@ -23,7 +23,7 @@ Provides an interactive test driver for gameplay sound effects.
 */
 static void tstJumpEffect()
 {
-    playJumpEffect();
+	playJumpEffect();
 }
 
 /*----- Function: tstCollisionEffect -----
@@ -38,7 +38,7 @@ static void tstJumpEffect()
 */
 static void tstCollisionEffect()
 {
-    playCollisionEffect();
+	playCollisionEffect();
 }
 
 /*----- Function: main -----
@@ -51,10 +51,10 @@ static void tstCollisionEffect()
 */
 int main()
 {
-    Cconin();
-    tstJumpEffect();
-    Cconin();
-    tstCollisionEffect();
-    printf("EFFECTS TESTS COMPLETE.\n");
-    return 0;
+	Cconin();
+	tstJumpEffect();
+	Cconin();
+	tstCollisionEffect();
+	printf("EFFECTS TESTS COMPLETE.\n");
+	return 0;
 }

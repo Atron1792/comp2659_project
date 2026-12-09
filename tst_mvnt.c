@@ -20,8 +20,8 @@ Demonstrates dinosaur jumping, cactus movement, rendering, and collision.
  PURPOSE: Connects test-owned sprites to a model and initializes their state.
 
  INPUT: model(GameMdl *) - Model to configure.
-        dino(Dino *) - Dinosaur object to initialize.
-        cactus(Cactus *) - Cactus object to initialize.
+		dino(Dino *) - Dinosaur object to initialize.
+		cactus(Cactus *) - Cactus object to initialize.
 
  OUTPUT: None
 
@@ -29,14 +29,14 @@ Demonstrates dinosaur jumping, cactus movement, rendering, and collision.
 */
 static void initMovementModel(GameMdl *model, Dino *dino, Cactus *cactus)
 {
-    model->score = 0;
-    model->gameStatus = 0;
-    model->dino = dino;
-    model->cactus = cactus;
-    model->base = get_video_base();
+	model->score = 0;
+	model->gameStatus = 0;
+	model->dino = dino;
+	model->cactus = cactus;
+	model->base = get_video_base();
 
-    initDino(dino, DINO_X_POS, DINO_Y_POS);
-    initCactus(cactus, 640 - CACTUS_WIDTH, FLOOR_Y - CACTUS_HEIGHT, -4);
+	initDino(dino, DINO_X_POS, DINO_Y_POS);
+	initCactus(cactus, 640 - CACTUS_WIDTH, FLOOR_Y - CACTUS_HEIGHT, -4);
 }
 
 /*----- Function: main -----
@@ -51,27 +51,27 @@ static void initMovementModel(GameMdl *model, Dino *dino, Cactus *cactus)
 */
 int main()
 {
-    int counter;
-    GameMdl model;
-    Dino dino;
-    Cactus cactus;
+	int counter;
+	GameMdl model;
+	Dino dino;
+	Cactus cactus;
 
-    initMovementModel(&model, &dino, &cactus);
-    for (counter = 0; counter < 160; counter++) {
-        onJumpRequest(&model);
-        moveDino(model.dino);
-        moveCactus(model.cactus);
+	initMovementModel(&model, &dino, &cactus);
+	for (counter = 0; counter < 160; counter++) {
+		onJumpRequest(&model);
+		moveDino(model.dino);
+		moveCactus(model.cactus);
 
-        clearScreen(model.base);
-        renderDino(model.dino, model.base);
-        renderCactus(model.cactus, model.base);
-    }
+		clearScreen(model.base);
+		renderDino(model.dino, model.base);
+		renderCactus(model.cactus, model.base);
+	}
 
-    cactus.x = dino.x;
-    cactus.y = dino.y;
-    printf("collision check: %d\n", checkCollision(&model));
-    onCollision(&model);
-    printf("game status after collision: 0x%X\n", model.gameStatus);
+	cactus.x = dino.x;
+	cactus.y = dino.y;
+	printf("collision check: %d\n", checkCollision(&model));
+	onCollision(&model);
+	printf("game status after collision: 0x%X\n", model.gameStatus);
 
-    return 0;
+	return 0;
 }

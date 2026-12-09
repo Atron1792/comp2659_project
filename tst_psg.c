@@ -219,5 +219,5 @@ int main()
 	Cconin();
 	tstStopSound();
 	printf("PSG TESTS COMPLETE.\n");
-    return 0;
+	return 0;
 }

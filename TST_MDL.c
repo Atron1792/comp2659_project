@@ -24,17 +24,17 @@ Manually exercises initialization and dinosaur model movement routines.
 */
 static void testModel()
 {
-    GameMdl model;
-    Dino dino;
-    Cactus cactus;
+	GameMdl model;
+	Dino dino;
+	Cactus cactus;
 
-    model.dino = &dino;
-    model.cactus = &cactus;
-    initGameMdl(&model);
+	model.dino = &dino;
+	model.cactus = &cactus;
+	initGameMdl(&model);
 
-    printf("model initialized: score = %lu, status = 0x%X\n", model.score, model.gameStatus);
-    printf("dino initialized: x = %d, y = %d\n", dino.x, dino.y);
-    printf("cactus initialized: x = %d, y = %d\n", cactus.x, cactus.y);
+	printf("model initialized: score = %lu, status = 0x%X\n", model.score, model.gameStatus);
+	printf("dino initialized: x = %d, y = %d\n", dino.x, dino.y);
+	printf("cactus initialized: x = %d, y = %d\n", cactus.x, cactus.y);
 }
 
 /* DINO TESTS */
@@ -48,11 +48,11 @@ static void testModel()
 */
 static void tstDinoInitialization()
 {
-    Dino dino;
+	Dino dino;
 
-    initDino(&dino, 100, 200);
+	initDino(&dino, 100, 200);
 
-    printf("dino initialization: x = %d, y = %d, xVel = %d, " "yVel = %d, isDead = %d\n", dino.x, dino.y, dino.xVel, dino.yVel, dino.isDead);
+	printf("dino initialization: x = %d, y = %d, xVel = %d, " "yVel = %d, isDead = %d\n", dino.x, dino.y, dino.xVel, dino.yVel, dino.isDead);
 }
 
 /*----- Function: tstDinoJump -----
@@ -67,13 +67,13 @@ static void tstDinoInitialization()
 */
 static void tstDinoJump()
 {
-    Dino dino;
+	Dino dino;
 
-    initDino(&dino, DINO_X_POS, DINO_Y_POS);
-    dino.yVel = -JUMP_Y_VELOCITY;
-    moveDino(&dino);
+	initDino(&dino, DINO_X_POS, DINO_Y_POS);
+	dino.yVel = -JUMP_Y_VELOCITY;
+	moveDino(&dino);
 
-    printf("dino jump: x = %d, y = %d, yVel = %d\n", dino.x, dino.y, dino.yVel);
+	printf("dino jump: x = %d, y = %d, yVel = %d\n", dino.x, dino.y, dino.yVel);
 }
 
 /*----- Function: tstDinoLanding -----
@@ -86,13 +86,13 @@ static void tstDinoJump()
 */
 static void tstDinoLanding()
 {
-    Dino dino;
+	Dino dino;
 
-    initDino(&dino, DINO_X_POS, DINO_Y_POS - 1);
-    dino.yVel = 1;
-    moveDino(&dino);
+	initDino(&dino, DINO_X_POS, DINO_Y_POS - 1);
+	dino.yVel = 1;
+	moveDino(&dino);
 
-    printf("dino landing: y = %d, yVel = %d\n", dino.y, dino.yVel);
+	printf("dino landing: y = %d, yVel = %d\n", dino.y, dino.yVel);
 }
 
 /*----- Function: dinoTests -----
@@ -105,9 +105,9 @@ static void tstDinoLanding()
 */
 static void dinoTests()
 {
-    tstDinoInitialization();
-    tstDinoJump();
-    tstDinoLanding();
+	tstDinoInitialization();
+	tstDinoJump();
+	tstDinoLanding();
 }
 
 /* CACTUS TESTS */
@@ -121,12 +121,12 @@ static void dinoTests()
 */
 static void tstCactusMove()
 {
-    Cactus cactus;
+	Cactus cactus;
 
-    initCactus(&cactus, 100, 200, -5);
-    moveCactus(&cactus);
+	initCactus(&cactus, 100, 200, -5);
+	moveCactus(&cactus);
 
-    printf("cactus movement: x = %d, y = %d, dy = %d\n", cactus.x, cactus.y, cactus.dy);
+	printf("cactus movement: x = %d, y = %d, dy = %d\n", cactus.x, cactus.y, cactus.dy);
 }
 
 /*----- Function: tstCactusWrap -----
@@ -139,12 +139,12 @@ static void tstCactusMove()
 */
 static void tstCactusWrap()
 {
-    Cactus cactus;
+	Cactus cactus;
 
-    initCactus(&cactus, -CACTUS_WIDTH, 200, -1);
-    moveCactus(&cactus);
+	initCactus(&cactus, -CACTUS_WIDTH, 200, -1);
+	moveCactus(&cactus);
 
-    printf("cactus wrap: x = %d, y = %d\n", cactus.x, cactus.y);
+	printf("cactus wrap: x = %d, y = %d\n", cactus.x, cactus.y);
 }
 
 /*----- Function: cactusTests -----
@@ -157,8 +157,8 @@ static void tstCactusWrap()
 */
 static void cactusTests()
 {
-    tstCactusMove();
-    tstCactusWrap();
+	tstCactusMove();
+	tstCactusWrap();
 }
 
 /*----- Function: main -----
@@ -171,9 +171,9 @@ static void cactusTests()
 */
 int main()
 {
-    testModel();
-    dinoTests();
-    cactusTests();
-    printf("\nMODEL TESTS COMPLETE.\n");
-    return 0;
+	testModel();
+	dinoTests();
+	cactusTests();
+	printf("\nMODEL TESTS COMPLETE.\n");
+	return 0;
 }

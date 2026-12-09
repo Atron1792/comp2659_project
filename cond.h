@@ -29,11 +29,11 @@ The numbers are set this way to provide a more balancing hitbox for the player.
 
  INPUT: model(const GameMdl *) - Read-only game model containing both sprites.
 
- OUTPUT: signed int - Nonzero when the sprites overlap; zero otherwise.
+ OUTPUT: SINT16 - Nonzero when the sprites overlap; zero otherwise.
 
  ASSUMPTIONS: Null sprite pointers are treated as no collision.
 */
-signed int checkCollision(const GameMdl *model);
+SINT16 checkCollision(const GameMdl *model);
 
 /*----- Function: onCollision -----
 

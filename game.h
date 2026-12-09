@@ -23,8 +23,8 @@ Declares game initialization, timing, screen setup, and main-loop routines.
 #include "music.h"
 #include "input.h"
 
-extern volatile UINT16 mouseX;
-extern volatile UINT16 mouseY;
+extern UINT16 mouseX;
+extern UINT16 mouseY;
 
 
 /* Game and framebuffer constants */
