@@ -79,9 +79,6 @@ raster.o: raster.c raster.h font.h
 rast_asm.o: rast_asm.s
 	as68 rast_asm.s -o rast_asm.o
 
-rast_asm.s: raster.c
-	cc68x -S raster.c -o rast_asm.s
-
 tst_mdl: tst_mdl.o model.o
 	cc68x -g tst_mdl.o model.o -o tst_mdl.tos
 

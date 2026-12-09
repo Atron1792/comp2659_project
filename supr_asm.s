@@ -1,13 +1,9 @@
-
 	xdef	_Sup
 	xdef	_inSup
 
 ; UINT32 Su(UINT32 ssp);
 ;
 ; Brief: Executes the Super GEMDOS call
-;
-;
-;
 ;
 ; Register Table:
 ; ---------------
@@ -22,7 +18,7 @@ _Su:
 	move.l	SU_SSP(a6),-(sp)
 	move.w	#$20,-(sp)
 	trap	#1
-	addq.l	#6,sp
+	lea		-20(a6),sp
 
 	movem.l	(sp)+,d1-d2/a0-a2
 	unlk	a6
@@ -35,19 +31,22 @@ _Su:
 ;
 ; Register Table:
 ; ---------------
-; d0	-	Holds the returned value of inSup() indicating whether we are in
-;		Super Mode or not.
-;	-	The return value indicating if we are in Super mode or not.
+; d0	-	Holds the returned value of isSu() indicating whether we are in
+;			Super Mode or not.
+;		-	The return value indicating if we are in Super mode or not.
 
 _isSu:
 	move.l	#1,-(sp)
-	bsr	_Su
+	bsr		_Su
 	addq.l	#4,sp
 	tst.l	d0
-	bmi	ISU_IS_SUPER
+	bne		ISU_IS_SUPER
 	clr.b	d0
 	bra	ISU_RETURN
 ISU_IS_SUPER:
-	move.b	#1,d0
+	moveq	#1,d0
 ISU_RETURN:
 	rts
+
+	globl	_Su
+	globl	_isSu

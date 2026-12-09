@@ -47,7 +47,7 @@ UINT32 *get_video_base();
 
  OUTPUT: None
 
- ASSUMPTIONS: The low byte of the frame buffer address is zero.
+ ASSUMPTIONS: The low byte of the framebuffer address is zero.
 */
 void set_video_base(UINT32 *base);
 

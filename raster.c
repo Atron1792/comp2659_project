@@ -10,15 +10,6 @@ and font rendering routines.
 #include "font.h"
 #include <osbind.h>
 
-/*
- PURPOSE: Returns the framebuffer start address stored in the Atari ST video base registers.
-
- INPUT: None
-
- OUTPUT: UINT32 * - Address of the active framebuffer.
-
- ASSUMPTIONS: The low byte of the framebuffer address is zero.
-*/
 UINT32 *get_video_base()
 {
     UINT32 video_address;
@@ -32,15 +23,7 @@ UINT32 *get_video_base()
 
     return (UINT32 *)video_address;
 }
-/*
- PURPOSE: Changes the framebuffer start address stored in the Atari ST video base registers.
 
- INPUT: base (UINT32 *) - 256-byte-aligned framebuffer address.
-
- OUTPUT: None
-
- ASSUMPTIONS: The low byte of the framebuffer address is zero.
-*/
 void set_video_base(UINT32 *base)
 {
     UINT32 video_address = (UINT32)base;
