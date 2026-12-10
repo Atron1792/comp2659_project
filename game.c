@@ -43,7 +43,7 @@ void presentFrame(GameMdl* model) {
 	set_video_base(backBuffer);
 	scheduledAt = getTime();
 	while (getTime() == scheduledAt) {
-}
+	}
 
 	oldFront = frontBuffer;
 	frontBuffer = backBuffer;
