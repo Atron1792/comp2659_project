@@ -32,7 +32,7 @@ void renderSplashScreen(UINT32 *base, int selectedOption)
 	for (i = 0; i < SCREEN_HEIGHT * BYTES_PER_SCANLINE; i++) {
 		screen[i] = splashBitmap[i];
 	}
-	renderMenuButton(base, MENU_BUTTON_ROW, "START", 288, selectedOption == 0);
+	renderMenuButton(base, MENU_BUTTON_ROW, "START", 302, selectedOption == 0);
 	renderMenuButton(base, secondButtonRow, "QUIT", 304, selectedOption == 1);
 	plotString(base, 350, 180, "TAB SELECT  ENTER CHOOSE  ESC QUIT");
 }

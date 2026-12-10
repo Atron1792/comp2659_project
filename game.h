@@ -64,7 +64,7 @@ void initDoubleBuffer(GameMdl* model);
 
  OUTPUT: None
 
- ASSUMPTIONS: initDoubleBuffer() has been called before this function.
+ ASSUMPTIONS: initDoubleBuffer() has been called and the VBL clock is operational.
 */
 void presentFrame(GameMdl* model);
 
@@ -76,7 +76,7 @@ void presentFrame(GameMdl* model);
 
  OUTPUT: None
 
- ASSUMPTIONS: The original screen address is available from the initDoubleBuffer() call.
+ ASSUMPTIONS: The original screen address has been saved by initDoubleBuffer() and the VBL clock is operational.
 */
 void restoreScreen();
 

@@ -38,10 +38,12 @@ void initDoubleBuffer(GameMdl* model) {
 
 void presentFrame(GameMdl* model) {
 	UINT32 *oldFront;
+	UINT32 scheduledAt;
 
 	set_video_base(backBuffer);
-	while (get_video_base() != backBuffer) {
-	}
+	scheduledAt = getTime();
+	while (getTime() == scheduledAt) {
+}
 
 	oldFront = frontBuffer;
 	frontBuffer = backBuffer;
@@ -50,8 +52,11 @@ void presentFrame(GameMdl* model) {
 }
 
 void restoreScreen() {
+	UINT32 scheduledAt;
+
 	set_video_base(originalScreen);
-	while (get_video_base() != originalScreen) {
+	scheduledAt = getTime();
+	while (getTime() == scheduledAt) {
 	}
 }
 

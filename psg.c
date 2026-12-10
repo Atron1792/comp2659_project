@@ -147,9 +147,11 @@ void stopSound()
 	}
 
 	for (reg = 0; reg <= 10; reg++) {
-		writePsg((UINT8)reg, 0);
+		if (reg != MIXER_IO) {
+			writePsg((UINT8)reg, 0);
+		}
 	}
-	
+
 	writePsg(ENVELOPE_FINE, 0);
 	writePsg(ENVELOPE_COARSE, 0);
 	writePsg(ENVELOPE_SHAPE, 0);
