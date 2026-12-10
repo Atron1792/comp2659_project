@@ -22,6 +22,11 @@ IKBD_PRIORITY_LEV	equ	6
 MFP_IN_SERVICE_B_REG	equ	$FFFFFA11
 IKBD_MFP_SERVICE_BIT	equ	6
 
+; Mouse constants
+MIN_MSE_PKT		equ	$F8
+MAX_MSE_PKT		equ	$FB
+
+
 
 _IKBD_isr:
 	movem.l	d0-d7/a0-a6,-(sp)
@@ -52,13 +57,13 @@ ikbd_get_val:
 	; for a mouse header packet
 	tst.b	mouse_packets_recieved
 	bhi	ikbd_manage_mouse
-	cmpi.b	#IKBD_MIN_MOUSE_PKT_VAL,d5
+	cmpi.b	#MIN_MSE_PKT,d5
 	blo	ikbd_handle_keys
 
 ikbd_manage_mouse:
 	move.b	d5,-(sp)
 	jsr	handle_mouse
-	addq.l	#s,sp
+	addq.l	#2,sp
 	bra	ikbd_return
 
 ikbd_handle_keys:
@@ -94,7 +99,7 @@ ikbd_chk_scancode:
 
 	move.w	d5,-(sp)
 	jsr	_addToShiftBuffer
-	ddq.l	#2,sp
+	addq.l	#2,sp
 
 ikbd_handle_key:
 	; Handle any special actions associated with
@@ -139,4 +144,34 @@ ikbd_return:
 	rte
 
 
+; UINT8 keyPressed(void)
+;
+; PURPOSE: Returns if a key is being pressed or not.
+;
+; Register Table:
+; ---------------
+; d0	-	Holds the BOOLEAN value to be returned.
+_keyPressed:
+	move.w	#IKBD_PRIORITY_LEV,-(sp)
+	jsr	_maskLevelToggle
+	addq.l	#2,sp
 
+	tst.b	keys_pressed
+	beq	keyNotPress
+	move.b	#1,d0
+	bra	keyP_return
+
+keyP_not_press:
+	move.b	#0,d0
+
+keyP_return:
+	move.w	#IKBD_PRIORITY_LEV,-(sp)
+	jsr	_maskLevelToggle
+	addq.l	#2,sp
+	rts
+
+
+mouse_dx:		dc.w	0
+mouse_dy:		dc.w	0
+keys_pressed:		dc.b	0
+mouse_packets_received:	dc.b	0

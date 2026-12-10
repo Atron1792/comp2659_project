@@ -15,10 +15,6 @@ static UINT32 *frontBuffer;
 static UINT32 *backBuffer;
 static UINT8 backStorage[FRAMEBUFFER_SIZE + FRAMEBUFFER_ALIGNMENT - 1];
 
-/* Initial mouse position */
-volatile UINT16 mouseX = 320;
-volatile UINT16 mouseY = 200;
-
 
 UINT32 getTime() {
 	UINT32 old_ssp, time;

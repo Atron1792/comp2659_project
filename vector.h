@@ -8,6 +8,7 @@ Declares
 #ifndef VECTOR_H
 #define VECTOR_H
 
+#include "super.h"
 #include "TYPES.H"
 
 #define VBL_ISR 28

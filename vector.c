@@ -11,11 +11,11 @@ Implements
 Vector installVector(int vectNum, Vector vector) {
 	Vector orig;
 	Vector *vectp = (Vector*)((long) vectNum << 2);
-	long old_ssp = Super(0);
+	UINT32 old_ssp = Su(0);
 	
 	orig = *vectp;
 	*vectp = vector;
-	Super(old_ssp);
+	Su(old_ssp);
 	
 	return orig;
 }

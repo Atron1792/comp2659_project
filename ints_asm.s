@@ -34,7 +34,7 @@ _setIpl:
 	move.l	d0,d5
 	addq.l	#4,sp
 S_IPL_MAIN:
-	move.w	8(a6),-a6
+	move.w	8(a6),-(sp)
 	jsr	modifyIpl
 	move.w	d0,d6
 	addq.l	#2,SP
@@ -99,11 +99,11 @@ modifyIpl:
 ; a0	-	Holds the Interrupt Mask Register A.
 ;		-	Holds the Interrupt Mask Register B.
 ; a6	-	Holds the address to the start of the stack frame.
-ML_MAX_CHANNEL:		equ	%1111
-ML_HIGH_BIT:		equ	3
-ML_CHANNEL:		equ	8
-REG_A_MASK:		equ	$FFFFFA13
-REG_B_MASK:		equ	$FFFFFA15
+ML_MAX_CHANNEL		equ	15;%1111
+ML_HIGH_BIT		equ	3
+ML_CHANNEL		equ	8
+REG_A_MASK		equ	$FFFFFA13
+REG_B_MASK		equ	$FFFFFA15
 
 _maskLevelToggle:
 	link	a6,#0

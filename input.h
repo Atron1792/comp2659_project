@@ -8,14 +8,60 @@ Declares the keyboard polling interface used by the game.
 #ifndef INPUT_H
 #define INPUT_H
 
+#include "game.h"
 #include "ikbdcode.h"
+#include "vector.h"
 #include "ints.h"
 #include "types.h"
 
 typedef UINT8 SCANCODE;
 
-#define DISABLE_KBD 0x16
-#define ENABLE_KBD  0x96
+/* Mouse stuff */
+#define MSE_MOVE_DIST 1
+
+typedef struct {
+	UINT16 x, y;
+	int leftClick;  /* Used as a boolean flag */
+	int rightClick; /* Used as a boolean flag */
+	int posChange;  /* Used as a boolean flag */
+} Mouse;
+extern Mouse mouse;
+
+
+#define SIZE_KEY_BUFF 256
+
+#define ESC_CHAR      0x1B
+#define DEL_CHAR      0x7F
+#define DC1_CHAR      0x11
+#define DC2_CHAR      0x12
+#define DC3_CHAR      0x13
+#define DC4_CHAR      0x14
+#define NAK_CHAR      0x15
+#define RS_CHAR       0x1E
+#define ETB_CHAR      0x17
+#define CAN_CHAR      0x18
+#define EM_CHAR       0x19
+#define DLE_CHAR      0x10
+#define US_CHAR	      0x1F
+#define GS_CHAR       0x1D
+#define ENQ_CHAR      0x05
+#define SI_CHAR       0x0F
+#define SOH_CHAR      0x01
+#define EOT_CHAR      0x04
+#define ACK_CHAR      0x06
+#define FS_CHAR       0x1C
+#define SUB_CHAR      0x1A
+#define ETX_CHAR      0x03
+#define SYN_CHAR      0x16
+#define STX_CHAR      0x02
+#define SO_CHAR       0x0E
+
+#define SCANCODE_TO_ASCII_LEN 128
+
+
+
+#define DISABLE_KBD  0x16
+#define ENABLE_KBD   0x96
 
 #define RDR_FULL     0x01
 
@@ -58,7 +104,7 @@ int hasInput();
 char getInput();
 
 
-/*----- Function:  -----
+/*----- Function: initKybd -----
 
  PURPOSE: 
 
@@ -81,6 +127,78 @@ Vector initKybd();
  ASSUMPTIONS: 
 */
 void restoreKybd(Vector sysKybdVec);
+
+/*----- Function: initKybd -----
+
+ PURPOSE: Empties all the keyboard buffers
+
+*/
+void flushKybd();
+
+
+/**
+ * @brief Returns if a key is being pressed or not.
+ * 
+ * @return TRUE if a key is being pressed; FALSE otherwise.
+ */
+UINT8 keyPressed(void);
+
+/**
+ * @brief Checks if a left mouse click has happened.
+ * @details The mouse's left click status will be reset after being checked.
+ * 
+ * @param mouse The mouse object to check for clicking.
+ * @return TRUE if the mouse has been clicked; FALSE otherwise.
+ */
+BOOL mouseLclick(void);
+
+/**
+ * @brief Checks if a right mouse click has happened.
+ * @details The mouse's right click status will be reset after being checked.
+ * 
+ * @return TRUE if the mouse has been clicked; FALSE otherwise.
+ */
+BOOL mouseRclick(void);
+
+/**
+ * @brief Checks if the mouse has moved since last getting the position of it.
+ * @details Once the mouse has been moved, the subroutine will always indicate
+ * the mouse has moved until the actual values have been read.
+ * 
+ * @return TRUE if the mouse has been moved; FALSE otherwise.
+ */
+BOOL mouseMoved(void);
+
+/**
+ * @brief Returns the mouse's current position by reference.
+ * @details The boolean specifying if movement has occurred will be reset.
+ * 
+ * @param x Returns the current x position of the mouse.
+ * @param y Returns the current y position of the mouse.
+ */
+void getMousePos(int *x, int *y);
+
+/**
+ * @brief Sets the mouse position to the provided coordinates.
+ * 
+ * @param x The desired x position of the mouse.
+ * @param y The desired y position of the mouse.
+ * @return TRUE if the coordinates are valid; FALSE otherwise.
+ */
+BOOL setMousePos(int x, int y);
+
+/**
+ * @brief Adjusts the mouse position by the provided x and y deltas.
+ * @details If the resultant coordinates are out of range, they will be modified
+ * to their closest valid values.
+ * 
+ * @param deltaX The desired adjustment of the x position of the mouse.
+ * @param deltaY The desired adjustment of the y position of the mouse.
+ */
+void setRelMousePos(int deltaX, int deltaY);
+
+
+
 
 
 /*----- Function: readScancode -----
