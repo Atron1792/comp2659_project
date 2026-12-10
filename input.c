@@ -4,7 +4,7 @@ Authors: Muhammad Abdullah, Nicholas Christie, Rohan Pernitsky
 
 Encapsulates TOS keyboard polling and keyboard-character retrieval.
 */
-
+#include <stddef.h>
 #include <osbind.h>
 
 #include "input.h"
@@ -676,6 +676,21 @@ const UINT8 ALT_SCANCODE_TO_ASCII[SCANCODE_TO_ASCII_LEN] = {
 	0			/* Non-existant */
 };
 
+UINT32 kybdKeyBuffer[SIZE_KEY_BUFF] = {0};
+UINT8 keyFindPos = 0;
+UINT8 keyPlacePos = 0;
+UINT8 kybdShiftBuffer = 0;
+
+const KybdTransTables DEFAULT_KYBD_TRANS_TABLES = {
+	UNSHIFT_SCANCODE_TO_ASCII, SHIFT_SCANCODE_TO_ASCII,
+	CAPSLOCK_SCANCODE_TO_ASCII, CTRL_SCANCODE_TO_ASCII, ALT_SCANCODE_TO_ASCII
+};
+const KybdTransTables *currTransTables = &DEFAULT_KYBD_TRANS_TABLES;
+
+Mouse mouse = {SCRN_X_MID, SCRN_y_MID, 0, 0, 0};
+
+
+
 void IKBD_isr(void);
 
 
@@ -704,23 +719,70 @@ void flushKybd() {
 
 	maskLevelToggle(KYBD_CH_LVL);
 	for (idx = 0; idx < SIZE_KEY_BUFF; idx++) {
-		
+		kybdKeyBuffer[idx] = 0;
 	}
+
+	kybdShiftBuffer = 0;
+	keyFindPos = 0;
+	keyPlacePos = 0;
+
+	maskLevelToggle(KYBD_CH_LVL);
 }
 
 void restoreKybd(Vector sysKybdVec) {
-	/*
-	Functions needed:
-	 - keyPressed
-	*/
+	while (keyPressed());
+	
 	maskLevelToggle(KYBD_CH_LVL);
 	installVector(KYBD_VECT, sysKybdVec);
 	maskLevelToggle(KYBD_CH_LVL);
 }
 
+/**
+ * @brief Adds a value to the shift buffer based on the given scancode.
+ * @details If the scancode does not correspond to a key modifier, nothing will
+ * happen.
+ * 
+ * @param scancode The scancode corresponding to a key modifier.
+ */
+void addToShiftBuffer(UINT16 scancode) {
+	switch(scancode) {
+		case IKBD_CTRL_SCANCODE:
+			kybdShiftBuffer ^= CTRL_CODE;
+			break;
+		case IKBD_ALT_SCANCODE:
+			kybdShiftBuffer ^= ALT_CODE;
+			break;
+		case IKBD_LSHIFT_SCANCODE:
+			kybdShiftBuffer ^= ALT_CODE;
+			break;
+		case IKBD_RSHIFT_SCANCODE:
+			kybdShiftBuffer ^= RSHIFT_CODE;
+			break;
+		case IKBD_CAPS_SCANCODE:
+			switch(capsState)
+			{
+				case CAPS_IDLE:
+					capsState = CAPS_PRESSED;
+					kybdShiftBuffer |= CAPS_CODE;
+					break;
+				case CAPS_PRESSED:
+					capsState = CAPS_RELEASED;
+					break;
+				case CAPS_RELEASED:
+					capsState = CAPS_RESET;
+					kybdShiftBuffer ^= CAPS_CODE;
+					break;
+				case CAPS_RESET:
+					capsState = CAPS_IDLE;
+					break;
+			}
+			break;
+	}
+}
 
 
-SCANCODE readScancode() {
+
+/*SCANCODE readScancode() {
 	while (!(*IKBD_status & RDR_FULL));
 	return *IKBD_RDR;
 }
@@ -729,16 +791,16 @@ void handleMouse(SCANCODE header) {
 	long old_ssp;
 	int dx, dy;
 	
-	/* Read movement */
+	/* Read movement *
 	old_ssp = Super(0);
-	dx = (signed char)readScancode(); /* Read x-axis movement */
+	dx = (signed char)readScancode(); /* Read x-axis movement *
 	Super(old_ssp);
 	
 	old_ssp = Super(0);
-	dy = (signed char)readScancode(); /* Read y-axis movement */
+	dy = (signed char)readScancode(); /* Read y-axis movement *
 	Super(old_ssp);
 	
-	/* Update mouse position */
+	/* Update mouse position *
 	mouseX += dx;
 	mouseY += dy;
 	
@@ -754,6 +816,103 @@ void handleMouse(SCANCODE header) {
 	}
 	if (mouseY > 399) {
 		mouseY = 399;
+	}
+}*/
+
+
+int mouseLclick(void) {
+	int mouseLclickStatus;
+
+	maskLevelToggle(KYBD_CH_LVL);
+
+	mouseLclickStatus = mouse.leftClick;
+	mouse.leftClick = 0;
+
+	maskLevelToggle(KYBD_CH_LVL);
+
+	return mouseLclickStatus;
+}
+
+int mouseRclick(void) {
+	int mouseRclickStatus;
+
+	maskLevelToggle(KYBD_CH_LVL);
+
+	mouseRclickStatus = mouse.rightClick;
+	mouse.rightClick = 0;
+
+	maskLevelToggle(KYBD_CH_LVL);
+
+	return mouseRclickStatus;
+}
+
+int mouseMoved(void) {
+	int mouseMovedStatus;
+
+	maskLevelToggle(KYBD_CH_LVL);
+	mouseMovedStatus = mouse.posChange;
+	maskLevelToggle(KYBD_CH_LVL);
+
+	return mouseMovedStatus;
+}
+
+void getMousePos(int *x, int *y) {
+	maskLevelToggle(KYBD_CH_LVL);
+
+	if (x != NULL) {*x = mouse.x;}
+	if (y != NULL) {*y = mouse.y;}
+
+	mouse.posChange = 0;
+	maskLevelToggle(KYBD_CH_LVL);
+}
+
+int setMousePos(int x, int y) {
+	int oldIpl   = setIpl(MASK_ALL_INTERRUPTS);
+	int mouseSet = 0;
+
+	if (x >= 0 && x <= SCREEN_WIDTH-1 && y >= 0 && y <= SCREEN_HEIGHT-1) {
+		if (!(x == mouse.x && y == mouse.y)) {
+			mouse.x = x;
+			mouse.y = y;
+			mouse.posChange = 1;
+		}
+
+		mouseSet = 1;
+	}
+
+	setIpl(oldIpl);
+
+	return mouseSet;
+}
+
+void setRelMousePos(int deltaX, int deltaY) {
+	int oldIpl;
+	
+	if (!(deltaX == 0 && deltaY == 0)) {
+		oldIpl = setIpl(MASK_ALL_INTERRUPTS);
+
+		mouse.x += deltaX;
+		mouse.y += deltaY;
+
+		if (mouse.x > SCREEN_WIDTH-1) {
+			mouse.x = SCREEN_WIDTH-1;
+		}
+
+		if (mouse.x < 0) {
+			mouse.x = 0;
+		}
+
+		if (mouse.y > SCREEN_HEIGHT-1) {
+			mouse.y = SCREEN_HEIGHT-1;
+		}
+
+		if (mouse.y < 0) {
+			mouse.y = 0;
+		}
+
+		mouse.posChange = 1;
+
+		setIpl(oldIpl);
 	}
 }
 

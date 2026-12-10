@@ -8,7 +8,8 @@ Declares the keyboard polling interface used by the game.
 #ifndef INPUT_H
 #define INPUT_H
 
-#include "game.h"
+/*#include "game.h"*/
+#include "raster.h"
 #include "ikbdcode.h"
 #include "vector.h"
 #include "ints.h"
@@ -17,7 +18,15 @@ Declares the keyboard polling interface used by the game.
 typedef UINT8 SCANCODE;
 
 /* Mouse stuff */
-#define MSE_MOVE_DIST 1
+#define MSE_MOVE_DIST 4
+
+typedef struct {
+	const UINT8 *unshift;
+	const UINT8 *shift;
+	const UINT8 *capslock;
+	const UINT8 *ctrl;
+	const UINT8 *alt;
+} KybdTransTables;
 
 typedef struct {
 	UINT16 x, y;
@@ -25,9 +34,21 @@ typedef struct {
 	int rightClick; /* Used as a boolean flag */
 	int posChange;  /* Used as a boolean flag */
 } Mouse;
+
 extern Mouse mouse;
 
+/**
+ * @brief Checks if a left or right mouse click has happened with the given
+ * mouse.
+ * @details The mouse's click status will be reset after being checked.
+ * 
+ * @param mouse The mouse object to check for clicking.
+ * @return TRUE if the mouse has been clicked; FALSE otherwise.
+ */
+#define mouseClick() (mouseLclick() || mouseRclick())
 
+
+/* Character contants */
 #define SIZE_KEY_BUFF 256
 
 #define ESC_CHAR      0x1B
@@ -59,23 +80,28 @@ extern Mouse mouse;
 #define SCANCODE_TO_ASCII_LEN 128
 
 
+#define ALT_CODE      0x08
+#define CAPS_CODE     0x10
+#define CTRL_CODE     0x04
+#define LSHIFT_CODE   0x02
+#define RSHIFT_CODE   0x01
 
-#define DISABLE_KBD  0x16
-#define ENABLE_KBD   0x96
+#define DISABLE_KBD   0x16
+#define ENABLE_KBD    0x96
 
-#define RDR_FULL     0x01
+#define RDR_FULL      0x01
 
-#define ESC_MAKE     0x01
-#define LSHIFT_MAKE  0x2A
-#define RSHIFT_MAKE  0x36
+#define ESC_MAKE      0x01
+#define LSHIFT_MAKE   0x2A
+#define RSHIFT_MAKE   0x36
 
-#define ESC_BREAK    0x81
-#define LSHIFT_BREAK 0xAA
-#define RSHIFT_BREAK 0xB6
+#define ESC_BREAK     0x81
+#define LSHIFT_BREAK  0xAA
+#define RSHIFT_BREAK  0xB6
 
 /* Mouse constants */
-#define MIN_MSE_PKT  0xF8
-#define MAX_MSE_PKT  0xFB
+#define MIN_MSE_PKT   0xF8
+#define MAX_MSE_PKT   0xFB
 
 #define LF 10
 #define CR 13
@@ -150,7 +176,7 @@ UINT8 keyPressed(void);
  * @param mouse The mouse object to check for clicking.
  * @return TRUE if the mouse has been clicked; FALSE otherwise.
  */
-BOOL mouseLclick(void);
+int mouseLclick(void);
 
 /**
  * @brief Checks if a right mouse click has happened.
@@ -158,7 +184,7 @@ BOOL mouseLclick(void);
  * 
  * @return TRUE if the mouse has been clicked; FALSE otherwise.
  */
-BOOL mouseRclick(void);
+int mouseRclick(void);
 
 /**
  * @brief Checks if the mouse has moved since last getting the position of it.
@@ -167,11 +193,11 @@ BOOL mouseRclick(void);
  * 
  * @return TRUE if the mouse has been moved; FALSE otherwise.
  */
-BOOL mouseMoved(void);
+int mouseMoved(void);
 
 /**
  * @brief Returns the mouse's current position by reference.
- * @details The boolean specifying if movement has occurred will be reset.
+ * @details The intean specifying if movement has occurred will be reset.
  * 
  * @param x Returns the current x position of the mouse.
  * @param y Returns the current y position of the mouse.
@@ -185,7 +211,7 @@ void getMousePos(int *x, int *y);
  * @param y The desired y position of the mouse.
  * @return TRUE if the coordinates are valid; FALSE otherwise.
  */
-BOOL setMousePos(int x, int y);
+int setMousePos(int x, int y);
 
 /**
  * @brief Adjusts the mouse position by the provided x and y deltas.

@@ -15,6 +15,9 @@ and font rendering routines.
 #define SCREEN_WIDTH 640
 #define SCREEN_HEIGHT 400
 
+#define SCRN_X_MID (SCREEN_WIDTH >> 1)
+#define SCRN_y_MID (SCREEN_HEIGHT >> 1)
+
 #define BITS_PER_BYTE 8
 #define WORD_BIT_COUNT 16
 #define LONG_BIT_COUNT 32

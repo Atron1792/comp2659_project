@@ -11,7 +11,7 @@ Declares interrupt routines, and interrupt types.
 
 #include "TYPES.H"
 
-
+#define MASK_ALL_INTERRUPTS 07
 
 /*----- Function: setIpl -----
  PURPOSE: Sets the CPU's interrupt mask to a specified level

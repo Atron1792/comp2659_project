@@ -157,7 +157,7 @@ _keyPressed:
 	addq.l	#2,sp
 
 	tst.b	keys_pressed
-	beq	keyNotPress
+	beq	keyP_not_press
 	move.b	#1,d0
 	bra	keyP_return
 
