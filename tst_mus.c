@@ -2,11 +2,11 @@
 File Name: tst_mus.c
 Authors: Muhammad Abdullah, Nicholas Christie, Rohan Pernitsky
 
-Demonstrates usage of the music playback module.
+Tests the functionality of the music playback module.
 */
+
 #include <osbind.h>
 #include <stdio.h>
-#include <stdlib.h>
 
 #include "music.h"
 #include "psg.h"
@@ -19,8 +19,7 @@ static const MusicNote backgroundBeat[MUSIC_NOTE_COUNT] = {
 	{179, 3}, {358, 9}, {402, 6}, {451, 6}
 };
 
-volatile UINT32 *timer = (UINT32 *)0x462;
-static UINT32 timeThen, timeNow;
+static volatile UINT32 *timer = (UINT32 *)0x462;
 
 /*----- Function: getTime -----
 
@@ -32,17 +31,20 @@ static UINT32 timeThen, timeNow;
 
  ASSUMPTIONS: Supervisor mode is briefly enabled while the timer is read.
 */
-UINT32 getTime() {
+static UINT32 getTime()
+{
 	UINT32 old_ssp, time;
+
 	old_ssp = Super(0);
 	time = *timer;
 	Super(old_ssp);
+
 	return time;
 }
 
 /*----- Function: tstStartMusic -----
 
- PURPOSE: Exercises starting background music playback.
+ PURPOSE: Tests initialization of background music.
 
  INPUT: None
 
@@ -70,24 +72,25 @@ static void tstStartMusic()
 
 /*----- Function: tstUpdateMusic -----
 
- PURPOSE: Exercises advancing background music using elapsed time.
+ PURPOSE: Demonstrates music playback using elapsed time.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: A key press ends the elapsed-time playback demonstration.
+ ASSUMPTIONS: A key press ends the playback demonstration.
 */
 static void tstUpdateMusic()
 {
-	UINT32 elapsed;
+	UINT32 timeThen, timeNow, elapsed;
 
 	timeThen = getTime();
+
 	while (!Cconis()) {
 		timeNow = getTime();
 		elapsed = timeNow - timeThen;
 
-		if (elapsed >= 1) {
+		if (elapsed > 0) {
 			updateMusic(elapsed);
 			timeThen = timeNow;
 		}
@@ -97,13 +100,13 @@ static void tstUpdateMusic()
 
 /*----- Function: tstStopMusic -----
 
- PURPOSE: Exercises stopping playback through the music module.
+ PURPOSE: Tests stopping background music.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: stopMusic() has stopped background playback.
+ ASSUMPTIONS: The PSG volume register is readable.
 */
 static void tstStopMusic()
 {

@@ -29,8 +29,8 @@ int main()
 	printf("Press Escape to exit.\n");
 
 	while (1) {
-		if (has_input()) {
-			key = get_input();
+		if (hasInput()) {
+			key = getInput();
 			printf("Character: '%c', value: %u\n", key, (unsigned int)key);
 
 			if ((unsigned char)key == ESC_KEY) {

@@ -17,8 +17,6 @@ void initGameMdl(GameMdl* mdl) {
 	if (mdl->cactus) {
 		initCactus(mdl -> cactus, SCRN_W - CACTUS_WIDTH, FLOOR_Y - CACTUS_HEIGHT, DX_CACTUS);
 	}
-
-	mdl -> base = get_video_base();
 }
 
 /*

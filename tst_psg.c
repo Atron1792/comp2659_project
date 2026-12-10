@@ -2,7 +2,7 @@
 File Name: tst_psg.c
 Authors: Muhammad Abdullah, Nicholas Christie, Rohan Pernitsky
 
-Demonstrates usage of the low-level PSG module.
+Tests the functionality and input validation of the low-level PSG module.
 */
 
 #include <osbind.h>
@@ -13,7 +13,7 @@ Demonstrates usage of the low-level PSG module.
 
 /*----- Function: tstReadPsg -----
 
- PURPOSE: Exercises reading a PSG register.
+ PURPOSE: Tests reading valid and invalid PSG registers.
 
  INPUT: None
 
@@ -32,7 +32,7 @@ static void tstReadPsg()
 
 /*----- Function: tstWritePsg -----
 
- PURPOSE: Exercises writing a PSG register.
+ PURPOSE: Tests writing valid and invalid PSG registers.
 
  INPUT: None
 
@@ -54,13 +54,13 @@ static void tstWritePsg()
 
 /*----- Function: tstSetTone -----
 
- PURPOSE: Exercises configuring tone frequency on each PSG channel.
+ PURPOSE: Tests tone configuration and input validation.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: Valid channel and tuning values do not modify invalid cases.
+ ASSUMPTIONS: Tone tuning uses a 12-bit value.
 */
 static void tstSetTone()
 {
@@ -70,25 +70,33 @@ static void tstSetTone()
 	setTone(CHANNEL_A, 0x0ABC);
 	readPsg(A_fine, &fine);
 	readPsg(A_coarse, &coarse);
-	printf("tone valid: fine = %u, coarse = %u\n", fine, coarse);
+	printf("Tone valid: fine = %u, coarse = %u\n", fine, coarse);
 
 	setTone(CHANNEL_C, 4095);
 	readPsg(C_fine, &fine);
 	readPsg(C_coarse, &coarse);
-	printf("tone C maximum: fine = %u, coarse = %u\n", fine, coarse);
+	printf("Tone C maximum: fine = %u, coarse = %u\n", fine, coarse);
 
 	setTone(CHANNEL_C, 4096);
+	readPsg(C_fine, &fine);
+	readPsg(C_coarse, &coarse);
+	printf("Invalid tone ignored: fine = %u, coarse = %u\n", fine, coarse);
+
+	setTone(3, 100);
+	readPsg(C_fine, &fine);
+	readPsg(C_coarse, &coarse);
+	printf("Invalid tone channel ignored: fine = %u, coarse = %u\n", fine, coarse);
 }
 
 /*----- Function: tstSetVolume -----
 
- PURPOSE: Exercises configuring volume on each PSG channel.
+ PURPOSE: Tests volume configuration and input validation.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: Volume values are in the PSG's 4-bit range.
+ ASSUMPTIONS: Fixed volume values range from 0 to 15.
 */
 static void tstSetVolume()
 {
@@ -96,20 +104,26 @@ static void tstSetVolume()
 
 	setVolume(CHANNEL_B, 12);
 	readPsg(B_vol, &value);
-	printf("volume valid: channel B = %u\n", value);
+	printf("Valid volume: channel B = %u\n", value);
 
 	setVolume(CHANNEL_B, 16);
+	readPsg(B_vol, &value);
+	printf("Invalid volume ignored: channel B = %u\n", value);
+
+	setVolume(3, 10);
+	readPsg(C_vol, &value);
+	printf("Invalid volume channel ignored: channel C = %u\n", value);
 }
 
 /*----- Function: tstEnableChannel -----
 
- PURPOSE: Exercises enabling and disabling channel tone and noise signals.
+ PURPOSE: Tests enabling and disabling channel tone and noise.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: The mixer register is readable after each channel change.
+ ASSUMPTIONS: Mixer tone and noise enable bits are active-low.
 */
 static void tstEnableChannel()
 {
@@ -124,32 +138,52 @@ static void tstEnableChannel()
 	printf("channel C noise on: mixer = %u\n", mixer);
 
 	enableChannel(3, TONE_ON, NOISE_ON);
+	readPsg(MIXER_IO, &mixer);
+	printf("Invalid mixer channel ignored: mixer = %u\n", mixer);
+
+	enableChannel(CHANNEL_A, 2, NOISE_OFF);
+	readPsg(MIXER_IO, &mixer);
+	printf("Invalid tone flag ignored: mixer = %u\n", mixer);
+
+	enableChannel(CHANNEL_A, TONE_ON, 2);
+	readPsg(MIXER_IO, &mixer);
+	printf("Invalid noise flag ignored: mixer = %u\n", mixer);
 }
 
 /*----- Function: tstSetNoise -----
 
- PURPOSE: Exercises configuring the PSG noise generator.
+ PURPOSE: Tests noise generator tuning and input validation.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: Noise tuning values are in the 5-bit range.
+ ASSUMPTIONS: Noise tuning values range from 0 to 31.
 */
 static void tstSetNoise()
 {
 	UINT8 value;
 
+	setNoise(0);
+	readPsg(NOISE, &value);
+	printf("Minimum noise tuning: %u\n", value);
+
+	setNoise(15);
+	readPsg(NOISE, &value);
+	printf("Valid noise tuning: %u\n", value);
+
 	setNoise(31);
 	readPsg(NOISE, &value);
-	printf("noise valid: %u\n", value);
+	printf("Maximum noise tuning: %u\n", value);
 
 	setNoise(32);
+	readPsg(NOISE, &value);
+	printf("Invalid noise tuning ignored: %u\n", value);
 }
 
 /*----- Function: tstSetEnvelope -----
 
- PURPOSE: Exercises configuring the PSG envelope generator.
+ PURPOSE: Tests configuring the PSG envelope generator.
 
  INPUT: None
 
@@ -174,13 +208,13 @@ static void tstSetEnvelope()
 
 /*----- Function: tstStopSound -----
 
- PURPOSE: Exercises silencing all PSG sound production.
+ PURPOSE: Tests silencing all PSG sound production.
 
  INPUT: None
 
  OUTPUT: None
 
- ASSUMPTIONS: Mixer and volume registers are readable after stopSound().
+ ASSUMPTIONS: Mixer and volume registers are readable.
 */
 static void tstStopSound()
 {

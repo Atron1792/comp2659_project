@@ -51,13 +51,13 @@ static void tstClearScreen(UINT32 *base)
 
  PURPOSE: Displays pixels at all four screen corners.
 
- INPUT: base(UINT8 *) - Framebuffer address.
+ INPUT: base(UINT32 *) - Framebuffer address.
 
  OUTPUT: None - Pauses after each pixel.
 
  ASSUMPTIONS: Cconin() waits for test input.
 */
-static void tstPlotPixel(UINT8 *base)
+static void tstPlotPixel(UINT32 *base)
 {
 	plotPixel(base, 0, 0);
 	Cconin();
@@ -226,7 +226,7 @@ static void tstPlotTriangle(UINT32 *base)
 
  PURPOSE: Displays an eight-bit bitmap at screen edges.
 
- INPUT: base(UINT8 *) - Framebuffer address.
+ INPUT: base(UINT32 *) - Framebuffer address.
 
  OUTPUT: None - Pauses after each bitmap.
 
@@ -296,14 +296,14 @@ static void tstPlot16bitBitmap(UINT32 *base)
 static void tstPlot32bitBitmap(UINT32 *base)
 {
 	static const UINT32 bitmap[] = {
-		0x00000000UL, 0x00000000UL, 0x00000000UL, 0x00007FE0UL,
-		0x0000FFF0UL, 0x0000CFF0UL, 0x0000FFF0UL, 0x0000FFF0UL,
-		0x0000FFF0UL, 0x0000FFF0UL, 0x0000FC00UL, 0x0000FFC0UL,
-		0x0803F800UL, 0x0807F800UL, 0x0C1FFE00UL, 0x0C3FFE00UL,
-		0x0E7FFA00UL, 0x0FFFF800UL, 0x0FFFF800UL, 0x07FFF800UL,
-		0x03FFF000UL, 0x03FFF000UL, 0x01FFC000UL, 0x00FF8000UL,
-		0x007F8000UL, 0x00398000UL, 0x00308000UL, 0x00208000UL,
-		0x0030C000UL, 0x00000000UL, 0x00000000UL, 0x00000000UL
+		0x00007FFE, 0x0000FFFF, 0x0000FFFF, 0x0000E7FF,
+		0x0000E7FF, 0x0000FFFF, 0x0000FFFF, 0x0000FFFF,
+		0x0000FF00, 0x0000FFF0, 0x8000FFF0, 0x8003FC00,
+		0x8003FC00, 0xC00FFC00, 0xE03FFF80, 0xF03FFF80,
+		0xF8FFFC80, 0xFFFFFC00, 0x7FFFFC00, 0x7FFFFC00,
+		0x3FFFFC00, 0x3FFFF800, 0x0FFFF800, 0x07FFE000,
+		0x07FFE000, 0x01FFC000, 0x00FBC000, 0x00F1C000,
+		0x00E0C000, 0x00C0C000, 0x00C0C000, 0x00F0E000
 	};
 
 	plot32bitBitmap(base, 0, 0, bitmap, 32);
@@ -323,7 +323,7 @@ static void tstPlot32bitBitmap(UINT32 *base)
 
  PURPOSE: Displays one font character in each screen corner.
 
- INPUT: base(UINT8 *) - Framebuffer address.
+ INPUT: base(UINT32 *) - Framebuffer address.
 
  OUTPUT: None - Pauses after each character.
 
@@ -348,7 +348,7 @@ static void tstPlotCharacter(UINT32 *base)
 
  PURPOSE: Displays a string in each screen corner.
 
- INPUT: base(UINT8 *) - Framebuffer address.
+ INPUT: base(UINT32 *) - Framebuffer address.
 
  OUTPUT: None - Pauses after each string.
 
@@ -369,6 +369,31 @@ static void tstPlotString(UINT32 *base)
 	Cconin();
 }
 
+/*----- Function: tstOutBounds -----
+
+ PURPOSE: Displays a string in each screen corner.
+
+ INPUT: base(UINT32 *) - Framebuffer address.
+
+ OUTPUT: None - Pauses after each string.
+
+ ASSUMPTIONS: Cconin() waits for test input.
+*/
+static void tstOutBounds(UINT32 *base)
+{
+	plotRectangle(base, -10, -10, 30, 30);
+	Cconin();
+
+	plotHorizontalLine(base, 200, 630, 30);
+	Cconin();
+
+	plotVerticalLine(base, 390, 320, 30);
+	Cconin();
+
+	plotString(base, 398, 636, "EDGE");
+	Cconin();
+}
+
 /*----- Function: main -----
 
  PURPOSE: Runs all framebuffer primitive and font demonstrations.
@@ -383,7 +408,7 @@ int main()
 {
 	UINT32 *base;
 
-	base = get_video_base()
+	base = get_video_base();
 
 	tstClearRegion(base);
 	tstClearScreen(base);
@@ -410,6 +435,8 @@ int main()
 	tstPlotCharacter(base);
 	clearScreen(base);
 	tstPlotString(base);
+	clearScreen(base);
+	tstOutBounds(base);
 	clearScreen(base);
 
 	return 0;

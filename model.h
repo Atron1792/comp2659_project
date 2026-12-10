@@ -81,7 +81,7 @@ typedef struct {
 
  OUTPUT: None
 
- ASSUMPTIONS: model points to writable game state.
+ ASSUMPTIONS: model points to writable game state; caller owns the framebuffer.
 */
 void initGameMdl(GameMdl* model);
 

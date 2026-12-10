@@ -1,4 +1,4 @@
-all: game
+all: game tests
 tests: image funcs music
 image: tst_rast tst_rend tst_mdl
 funcs: tst_inpt tst_mvnt tst_evnt
@@ -110,8 +110,8 @@ tst_mvnt: tst_mvnt.o model.o  rast_asm.o supr_asm.o font.o bitmaps.o renderer.o 
 tst_mvnt.o: tst_mvnt.c model.h raster.h renderer.h asynch.h cond.h
 	cc68x -g -c tst_mvnt.c
 
-tst_inpt: tst_inpt.o input.o
-	cc68x -g tst_inpt.o input.o -o tst_inpt.tos
+tst_inpt: tst_inpt.o input.o ints_asm.o inp_asm.o vector.o supr_asm.o
+	cc68x -g tst_inpt.o input.o ints_asm.o inp_asm.o vector.o supr_asm.o -o tst_inpt.tos
 
 tst_inpt.o: tst_inpt.c input.h
 	cc68x -g -c tst_inpt.c

@@ -13,7 +13,8 @@ Exercises complete scene rendering using initialized game-model objects.
 
 /*----- Function: main -----
 
- PURPOSE: Renders one initialized game scene to the physical framebuffer.
+ PURPOSE: Tests rendering of multiple game scenes: initial, jumping and death states.
+
 
  INPUT: None
 
@@ -23,16 +24,33 @@ Exercises complete scene rendering using initialized game-model objects.
 */
 int main()
 {
+	/* initialize */
 	GameMdl mdl;
 	Dino dino;
 	Cactus cactus;
-	UINT32 *base;
-
-	base = get_video_base()
 	mdl.dino = &dino;
 	mdl.cactus = &cactus;
 
+	/* scene 1: base */
 	initGameMdl(&mdl);
+	mdl.base = get_video_base();
 	renderGame(&mdl);
+	Cconin();
+
+	/* scene 2: jumping */
+	dino.y -= 40;
+	dino.yVel = -2;
+	cactus.x = 320;
+	mdl.score = 42;
+	renderGame(&mdl);
+	Cconin();
+
+	/* scene 3: death */
+	cactus.x = -8;
+	dino.isDead = 1;
+	renderGame(&mdl);
+	Cconin();
+
+	clearScreen(mdl.base);
 	return 0;
 }

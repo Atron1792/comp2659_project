@@ -8,7 +8,6 @@ Demonstrates dinosaur jumping, cactus movement, rendering, and collision.
 #include <osbind.h>
 #include <stdio.h>
 
-#include "bitmaps.h"
 #include "asynch.h"
 #include "cond.h"
 #include "model.h"
@@ -17,25 +16,24 @@ Demonstrates dinosaur jumping, cactus movement, rendering, and collision.
 
 /*----- Function: initMovementModel -----
 
- PURPOSE: Connects test-owned sprites to a model and initializes their state.
+ PURPOSE: Initializes the model for movement testing.
 
- INPUT: model(GameMdl *) - Model to configure.
-		dino(Dino *) - Dinosaur object to initialize.
-		cactus(Cactus *) - Cactus object to initialize.
+ INPUT: model(GameMdl *) - Game model.
+		dino(Dino *) - Dinosaur object.
+		cactus(Cactus *) - Cactus object.
 
  OUTPUT: None
 
- ASSUMPTIONS: model, dino, and cactus point to writable test state.
+ ASSUMPTIONS: All pointers are valid.
 */
 static void initMovementModel(GameMdl *model, Dino *dino, Cactus *cactus)
 {
-	model->score = 0;
-	model->gameStatus = 0;
 	model->dino = dino;
 	model->cactus = cactus;
+
+	initGameMdl(model);
 	model->base = get_video_base();
 
-	initDino(dino, DINO_X_POS, DINO_Y_POS);
 	initCactus(cactus, 640 - CACTUS_WIDTH, FLOOR_Y - CACTUS_HEIGHT, -4);
 }
 
@@ -45,7 +43,7 @@ static void initMovementModel(GameMdl *model, Dino *dino, Cactus *cactus)
 
  INPUT: None
 
- OUTPUT: int - Zero after the movement demonstration completes.
+ OUTPUT: int - Zero after the demonstration completes.
 
  ASSUMPTIONS: The physical framebuffer is valid.
 */
@@ -57,21 +55,24 @@ int main()
 	Cactus cactus;
 
 	initMovementModel(&model, &dino, &cactus);
+
+	/* movement demonstration */
 	for (counter = 0; counter < 160; counter++) {
 		onJumpRequest(&model);
 		moveDino(model.dino);
 		moveCactus(model.cactus);
 
-		clearScreen(model.base);
-		renderDino(model.dino, model.base);
-		renderCactus(model.cactus, model.base);
+		renderGame(&model);
+		Vsync();
 	}
 
+	/* collision demonstration */
 	cactus.x = dino.x;
 	cactus.y = dino.y;
-	printf("collision check: %d\n", checkCollision(&model));
+
+	printf("Collision detected: %d\n", checkCollision(&model));
 	onCollision(&model);
-	printf("game status after collision: 0x%X\n", model.gameStatus);
+	printf("Game status after collision: 0x%X\n", model.gameStatus);
 
 	return 0;
 }
