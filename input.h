@@ -20,6 +20,23 @@ typedef UINT8 SCANCODE;
 /* Mouse stuff */
 #define MSE_MOVE_DIST 4
 
+/**
+ * PURPOSE: Provides both compass and body relative directions that can be used
+ * interchangeably.
+ */
+typedef enum
+{
+	M_NORTH =  2,
+	M_UP    =  2,
+	M_SOUTH = -2,
+	M_DOWN  = -2,
+	M_NONE  =  0,
+	M_EAST  =  1,
+	M_RIGHT =  1,
+	M_WEST  = -1,
+	M_LEFT  = -1
+} Direction;
+
 typedef struct {
 	const UINT8 *unshift;
 	const UINT8 *shift;

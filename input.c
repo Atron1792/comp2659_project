@@ -688,6 +688,7 @@ const KybdTransTables DEFAULT_KYBD_TRANS_TABLES = {
 const KybdTransTables *currTransTables = &DEFAULT_KYBD_TRANS_TABLES;
 
 Mouse mouse = {SCRN_X_MID, SCRN_y_MID, 0, 0, 0};
+Direction kybdMouseMov = M_NONE;
 
 
 
@@ -759,8 +760,7 @@ void addToShiftBuffer(UINT16 scancode) {
 			kybdShiftBuffer ^= RSHIFT_CODE;
 			break;
 		case IKBD_CAPS_SCANCODE:
-			switch(capsState)
-			{
+			switch(capsState) {
 				case CAPS_IDLE:
 					capsState = CAPS_PRESSED;
 					kybdShiftBuffer |= CAPS_CODE;
@@ -778,6 +778,113 @@ void addToShiftBuffer(UINT16 scancode) {
 			}
 			break;
 	}
+}
+
+/**
+ * @brief Adds the given scancode (with the corresponding ascii value) to the
+ * key buffer.
+ * @details If it is detected that placing a key will overwrite a key still
+ * waiting to be read, the keyFindPos will be set to the next oldest key so that
+ * newer inputs don't accidentally get used first.
+ * 
+ * @param scancode The code representing a key on a keyboard.
+ */
+void addToKeyBuffer(UINT16 scancode) {
+	if (kybdKeyBuffer[keyPlacePos] != 0) 	{
+		keyFindPos++;
+	}
+
+	if (kybdShiftBuffer == CTRL_CODE) {
+		kybdKeyBuffer[keyPlacePos] = currTransTables->ctrl[scancode];
+	} else if (kybdShiftBuffer == ALT_CODE) {
+		kybdKeyBuffer[keyPlacePos] = currTransTables->alt[scancode];
+	} else if (kybdShiftBuffer == LSHIFT_CODE || kybdShiftBuffer == RSHIFT_CODE) {
+		kybdKeyBuffer[keyPlacePos] = currTransTables->shift[scancode];
+	} else if (kybdShiftBuffer == CAPS_CODE) {
+		kybdKeyBuffer[keyPlacePos] = currTransTables->capslock[scancode];
+	} else {
+		kybdKeyBuffer[keyPlacePos] = currTransTables->unshift[scancode];
+	}
+
+	kybdKeyBuffer[keyPlacePos++] |= (UINT32)(scancode) << SCANCODE_BUFFER_SHIFT_VAL;
+}
+
+/**
+ * @brief Handles any special actions associated with the current combination
+ * of scancode and key modifiers.
+ * 
+ * @param scancode The scancode to check for a special action.
+ * @param isMakeCode Indicates whether the scancode corresponds to a make code
+ * (TRUE (1)) or break code (FALSE).
+ */
+void handleSpecialAction(UINT16 scancode, UINT16 isMakeCode) {
+	if (isMakeCode) {
+		if (kybdShiftBuffer == ALT_CODE) {
+			switch(scancode) {
+				case IKBD_INSERT_SCANCODE:
+					mouse.leftClick = 1;
+					break;
+				case IKBD_CLHM_SCANCODE:
+					mouse.rightClick = 1;
+					break;
+				case IKBD_UP_SCANCODE:
+					kybdMouseMov = M_UP;
+					setRelMousePos(0, -MSE_MOVE_DIST);
+					break;
+				case IKBD_DOWN_SCANCODE:
+					kybdMouseMov = M_DOWN;
+					setRelMousePos(0, +MSE_MOVE_DIST);
+					break;
+				case IKBD_LEFT_SCANCODE:
+					kybdMouseMov = M_LEFT;
+					setRelMousePos(-MSE_MOVE_DIST, 0);
+					break;
+				case IKBD_RIGHT_SCANCODE:
+					kybdMouseMov = M_RIGHT;
+					setRelMousePos(+MSE_MOVE_DIST, 0);
+					break;
+			}
+		}
+	} else {
+		kybdMouseMov = M_NONE;
+	}
+}
+
+/**
+ * @brief Indicates whether any special actions are associated with the current
+ * combination of scancode and key modifiers.
+ * 
+ * @param scancode The scancode to check for a special action.
+ * @return TRUE (1) if a special action is associated with the given scancode and
+ * current key modifiers; FALSE (0) otherwise.
+ */
+UINT8 hasSpecial(UINT16 scancode) {
+	UINT8 specialAction = 0;
+
+	if (kybdShiftBuffer == ALT_CODE) {
+		specialAction = (scancode == IKBD_INSERT_SCANCODE ||
+						 scancode == IKBD_CLHM_SCANCODE   ||
+						 scancode == IKBD_UP_SCANCODE     ||
+						 scancode == IKBD_DOWN_SCANCODE   ||
+						 scancode == IKBD_LEFT_SCANCODE   ||
+						 scancode == IKBD_RIGHT_SCANCODE  ||
+						 kybdMouseMov != M_NONE);
+	}
+	return specialAction;
+}
+
+/**
+ * @brief Returns whether the given scancode corresponds to a key modifier.
+ * 
+ * @param scancode The scancode to check.
+ * @return TRUE (1) if it is a key modifier; FALSE (0) otherwise.
+ */
+UINT8 isKeyMod(UINT16 scancode) {
+	return (scancode == IKBD_LSHIFT_SCANCODE ||
+			scancode == IKBD_RSHIFT_SCANCODE ||
+			scancode == IKBD_ALT_SCANCODE    ||
+			scancode == IKBD_CAPS_SCANCODE   ||
+			scancode == IKBD_CTRL_SCANCODE);
 }
 
 
