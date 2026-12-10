@@ -7,6 +7,7 @@
 			xref	_hasSpecial
 			xref	_isKeyMod
 			xref	_maskLevelToggle
+			xref	_setRelMousePos
 
 IKBD_STATUS_REG		equ	$FFFFFC00
 IKBD_RDR_REG		equ	$FFFFFC02

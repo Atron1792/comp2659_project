@@ -729,20 +729,19 @@ void restoreKybd(Vector sysKybdVec) {
 
 
 int hasInput() {
-	return Cconis();
+	/*return Cconis();*/
+	int hasKey;
+
+	maskLevelToggle(KYBD_CH_LVL);
+	hasKey = (kybdKeyBuffer[keyFindPos] != 0);
+	maskLevelToggle(KYBD_CH_LVL);
+
+	return hasKey;
 }
 
 char getInput() {
-	return (char)Cnecin();
-	/*long keyNum = getKybdRaw();
-
-	if (!keyNum) {
-		keyNum = NO_KEY;
-	} else {
-		keyNum >>= SCANCODE_BUFFER_SHIFT_VAL;
-	}
-	printf("%ld\n", keyNum);
-	return (char)(keyNum);*/
+	/*return (char)Cnecin();*/
+	return (char)getKybdRaw();
 }
 
 UINT32 getKybdRaw() {
