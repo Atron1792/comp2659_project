@@ -29,7 +29,7 @@ Declares game initialization, timing, screen setup, and main-loop routines.
 #define FRAMEBUFFER_SIZE 32000
 #define FRAMEBUFFER_ALIGNMENT 256
 
-#define MENU_OPTION_COUNT 3
+#define MENU_OPTION_COUNT 2
 
 /*----- Function: getTime -----
 
@@ -108,8 +108,7 @@ void updateGame(GameMdl *model);
 /*----- Function: gameSplashScreen -----
 
  PURPOSE: Displays the main menu. Tab changes the selected option, Enter
-          activates 1 Player or Quit, and Esc exits. 2 Player is shown as
-          coming soon and is not activated.
+          activates Start or Quit, and Esc exits.
 
  INPUT: model(GameMdl *) - Game model whose framebuffer is used for the menu.
 

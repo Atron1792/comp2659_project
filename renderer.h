@@ -13,7 +13,7 @@ Declares scene and sprite rendering routines for the game framebuffer.
 #include "raster.h"
 #include "bitmaps.h"
 
-#define MENU_BUTTON_ROW 160
+#define MENU_BUTTON_ROW 200
 #define MENU_BUTTON_COL 220
 #define MENU_BUTTON_HEIGHT 42
 #define MENU_BUTTON_WIDTH 200

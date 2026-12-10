@@ -1,4 +1,4 @@
-all: game tests
+all: game
 tests: image funcs music
 image: tst_rast tst_rend tst_mdl
 funcs: tst_inpt tst_mvnt tst_evnt
@@ -62,8 +62,6 @@ inp_asm.o: inp_asm.s
 
 ints_asm.o: ints_asm.s ints.h types.h
 	as68 ints_asm.s -o ints_asm.o
-
-
 
 tst_psg: tst_psg.o psg.o
 	cc68x -g tst_psg.o psg.o -o tst_psg.tos

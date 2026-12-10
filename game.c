@@ -115,7 +115,7 @@ int gameSplashScreen(GameMdl* model) {
 		} else if ((key == '\r' || key == '\n') && selectedOption == 0) 
 		{
 			return 1;
-		} else if ((key == '\r' || key == '\n') && selectedOption == 2) 
+		} else if ((key == '\r' || key == '\n') && selectedOption == 1) 
 		{
 			return 0;
 		}
