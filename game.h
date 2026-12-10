@@ -22,6 +22,7 @@ Declares game initialization, timing, screen setup, and main-loop routines.
 #include "cond.h"
 #include "music.h"
 #include "input.h"
+#include "vector.h"
 
 
 /* Game and framebuffer constants */

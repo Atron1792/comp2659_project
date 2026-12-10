@@ -24,16 +24,11 @@ typedef UINT8 SCANCODE;
  * PURPOSE: Provides both compass and body relative directions that can be used
  * interchangeably.
  */
-typedef enum
-{
-	M_NORTH =  2,
+typedef enum {
 	M_UP    =  2,
-	M_SOUTH = -2,
 	M_DOWN  = -2,
 	M_NONE  =  0,
-	M_EAST  =  1,
 	M_RIGHT =  1,
-	M_WEST  = -1,
 	M_LEFT  = -1
 } Direction;
 
@@ -66,6 +61,8 @@ extern Mouse mouse;
 
 
 /* Character contants */
+#define NO_KEY        -1 /* Represents lack of key press */
+
 #define SIZE_KEY_BUFF 256
 
 #define ESC_CHAR      0x1B
@@ -146,6 +143,17 @@ int hasInput();
 */
 char getInput();
 
+/**
+ * @brief Returns a value from the keyboard.
+ * @details It does not block for input.
+ * 
+ * @return A 32-bit number where the bottom 8-bits is the ASCII code
+ * corresponding to a key that was pressed and the bits 16-23 correspond to the
+ * physical location of the key on the keyboard (the scancode). All other bits
+ * are guaranteed to be zero.
+ */
+UINT32 getKybdRaw(void);
+
 
 /*----- Function: initKybd -----
 
@@ -163,9 +171,7 @@ Vector initKybd();
 
  PURPOSE: Restores keyboard
 
- INPUT: 
-
- OUTPUT: None
+ INPUT: sysKybdVec <Vector> 
 
  ASSUMPTIONS: 
 */
@@ -243,18 +249,6 @@ void setRelMousePos(int deltaX, int deltaY);
 
 
 
-
-/*----- Function: readScancode -----
-
- PURPOSE: 
-
- INPUT: None
-
- OUTPUT: 
-
- ASSUMPTIONS: Assumes already in supervisor mode
-*/
-SCANCODE readScancode();
 
 /*----- Function: isShift -----
 

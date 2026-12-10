@@ -1,4 +1,4 @@
-all: game
+all: game tests
 tests: image funcs music
 image: tst_rast tst_rend tst_mdl
 funcs: tst_inpt tst_mvnt tst_evnt
@@ -8,7 +8,7 @@ music: tst_psg tst_mus tst_efct
 game: game.o model.o rast_asm.o supr_asm.o font.o bitmaps.o renderer.o asynch.o synch.o cond.o input.o ints_asm.o inp_asm.o music.o effects.o psg.o vector.o
 	cc68x -g game.o model.o  rast_asm.o supr_asm.o font.o bitmaps.o renderer.o asynch.o synch.o cond.o input.o ints_asm.o inp_asm.o music.o effects.o psg.o vector.o -o game.tos
 
-game.o: game.c game.h model.h renderer.h raster.h asynch.h synch.h cond.h input.h music.h
+game.o: game.c game.h model.h renderer.h raster.h asynch.h synch.h cond.h input.h music.h vector.h
 	cc68x -g -c game.c
 
 

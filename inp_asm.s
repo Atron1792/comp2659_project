@@ -160,7 +160,7 @@ ikbd_return:
 
 ; void handleMouse(UINT8 packet)
 ;
-; Brief: Handles mouse packets.
+; PURPOSE: Handles mouse packets.
 ;
 ; Details: Every time the function is run, mouse_packets_received is incremented
 ;		   until all three mouse packets are handled. 

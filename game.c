@@ -157,7 +157,11 @@ void gameInit(GameMdl* model) {
 }
 
 void gameLoop(GameMdl* model) {
+	Vector kybdVec;
+	
 	gameInit(model);
+	kybdVec = initKybd();
+	flushKybd();
 	while (!model -> gameStatus) {
 		processInput(model);
 		if (!model -> gameStatus) {
@@ -170,6 +174,7 @@ void gameLoop(GameMdl* model) {
 	presentFrame(model);
 	while (!hasInput()) {}
 	getInput();
+	restoreKybd(kybdVec);
 }
 
 /*----- Function: main -----

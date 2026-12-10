@@ -10,6 +10,12 @@ Declares synchronous clock-tick processing for game state updates.
 
 #include "model.h"
 
+#define SCORE_FRAME_STEP 7
+
+extern UINT16 scoreTickCount;
+
+
+
 /*----- Function: onClockTick -----
 
  PURPOSE: Advances dinosaur and cactus movement and updates the score.

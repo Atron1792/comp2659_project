@@ -6,7 +6,7 @@ Encapsulates TOS keyboard polling and keyboard-character retrieval.
 */
 #include <stddef.h>
 #include <osbind.h>
-
+#include <stdio.h>
 #include "input.h"
 
 #define KYBD_CH_LVL	6
@@ -691,18 +691,7 @@ Mouse mouse = {SCRN_X_MID, SCRN_y_MID, 0, 0, 0};
 Direction kybdMouseMov = M_NONE;
 
 
-
 void IKBD_isr(void);
-
-
-int hasInput() {
-	return Cconis();
-}
-
-char getInput() {
-	return (char)Cnecin();
-}
-
 
 
 Vector initKybd() {
@@ -737,6 +726,39 @@ void restoreKybd(Vector sysKybdVec) {
 	installVector(KYBD_VECT, sysKybdVec);
 	maskLevelToggle(KYBD_CH_LVL);
 }
+
+
+int hasInput() {
+	return Cconis();
+}
+
+char getInput() {
+	return (char)Cnecin();
+	/*long keyNum = getKybdRaw();
+
+	if (!keyNum) {
+		keyNum = NO_KEY;
+	} else {
+		keyNum >>= SCANCODE_BUFFER_SHIFT_VAL;
+	}
+	printf("%ld\n", keyNum);
+	return (char)(keyNum);*/
+}
+
+UINT32 getKybdRaw() {
+	long kybdVal;
+	maskLevelToggle(KYBD_CH_LVL);
+	kybdVal = kybdKeyBuffer[keyFindPos];
+
+	if (kybdVal) {
+		kybdKeyBuffer[keyFindPos++] = 0;
+	}
+
+	maskLevelToggle(KYBD_CH_LVL);
+	return kybdVal;
+}
+
+
 
 /**
  * @brief Adds a value to the shift buffer based on the given scancode.
@@ -888,45 +910,6 @@ UINT8 isKeyMod(UINT16 scancode) {
 }
 
 
-
-/*SCANCODE readScancode() {
-	while (!(*IKBD_status & RDR_FULL));
-	return *IKBD_RDR;
-}
-
-void handleMouse(SCANCODE header) {
-	long old_ssp;
-	int dx, dy;
-	
-	/* Read movement *
-	old_ssp = Super(0);
-	dx = (signed char)readScancode(); /* Read x-axis movement *
-	Super(old_ssp);
-	
-	old_ssp = Super(0);
-	dy = (signed char)readScancode(); /* Read y-axis movement *
-	Super(old_ssp);
-	
-	/* Update mouse position *
-	mouseX += dx;
-	mouseY += dy;
-	
-	if (mouseX < 0) {
-		mouseX = 0;
-	}
-	if (mouseX > 639) {
-		mouseX = 639;
-	}
-	
-	if (mouseY < 0) {
-		mouseY = 0;
-	}
-	if (mouseY > 399) {
-		mouseY = 399;
-	}
-}*/
-
-
 int mouseLclick(void) {
 	int mouseLclickStatus;
 
@@ -974,7 +957,7 @@ void getMousePos(int *x, int *y) {
 }
 
 int setMousePos(int x, int y) {
-	int oldIpl   = setIpl(MASK_ALL_INTERRUPTS);
+	int oldIpl = setIpl(MASK_ALL_INTERRUPTS);
 	int mouseSet = 0;
 
 	if (x >= 0 && x <= SCREEN_WIDTH-1 && y >= 0 && y <= SCREEN_HEIGHT-1) {
@@ -988,7 +971,6 @@ int setMousePos(int x, int y) {
 	}
 
 	setIpl(oldIpl);
-
 	return mouseSet;
 }
 
@@ -1022,14 +1004,3 @@ void setRelMousePos(int deltaX, int deltaY) {
 		setIpl(oldIpl);
 	}
 }
-
-
-int isMouse(SCANCODE code) {
-	return code >= MIN_MSE_PKT && code <= MAX_MSE_PKT;
-}
-
-int isLetter(SCANCODE code) {
-	return (code >= 'a' && code <= 'z') || (code >= 'A' && code <= 'Z');
-}
-
-

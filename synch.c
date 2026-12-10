@@ -11,21 +11,21 @@ static UINT16 scoreTickCount;
 
 void onClockTick(GameMdl *model)
 {
-    if (model->gameStatus) {
-        return;
-    }
+	if (model->gameStatus) {
+		return;
+	}
 
-    scoreTickCount++;
-    if (scoreTickCount >= 7) {
-        model->score += 1;
-        scoreTickCount = 0;
-    }
+	scoreTickCount++;
+	if (scoreTickCount >= SCORE_FRAME_STEP) {
+		model->score += 1;
+		scoreTickCount = 0;
+	}
 
-    if (model->dino) {
-        moveDino(model->dino);
-    }
-    if (model->cactus) {
-        moveCactus(model->cactus);
-    }
+	if (model->dino) {
+		moveDino(model->dino);
+	}
+	if (model->cactus) {
+		moveCactus(model->cactus);
+	}
 }
 
